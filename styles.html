@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mock.css">
 <style>
   .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
   .nav a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 13px; }
@@ -29,90 +30,6 @@
   .stage-inner { min-width: 940px; }
   .strip { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .pick { margin-top: 90px; }
-
-  /* ===== Mock: shared structure, styled by variables ===== */
-  .m {
-    --radius: 12px; --radius-sm: 8px; --btn-h: 36px; --gap: 16px;
-    --font: Inter, system-ui, sans-serif; --font-head: var(--font); --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    font-family: var(--font); color: var(--text); background: var(--bg);
-    border: 1px solid var(--border); border-radius: var(--win-radius, 14px); overflow: hidden;
-    box-shadow: var(--win-shadow, 0 30px 80px #0007); font-size: 13px; line-height: 1.45;
-  }
-  .m * { box-sizing: border-box; }
-  .m-title { height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: var(--titlebar); border-bottom: 1px solid var(--border); }
-  .m-lights { display: flex; gap: 7px; }
-  .m-lights i { width: 12px; height: 12px; border-radius: 50%; display: block; background: var(--light, #ffffff22); }
-  .m-brand { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.01em; }
-  .m-code { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; padding: 4px 6px 4px 10px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); font: 500 12px var(--font-mono); letter-spacing: .06em; color: var(--muted); }
-  .m-code b { color: var(--text); font-weight: 500; }
-  .m-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 22px; border-radius: 6px; color: var(--muted); background: transparent; border: 0; font-size: 12px; }
-  .m-sp { flex: 1; }
-  .m-pill { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; color: var(--text); white-space: nowrap; }
-  .m-pill .d { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
-  .m-pill.warn .d { background: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 25%, transparent); }
-  .m-pill.bad .d { background: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 25%, transparent); }
-  .m-pill small { color: var(--muted); font-size: 12px; }
-
-  .m-body { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; padding: 22px; }
-  .m-h { font-family: var(--font-head); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 2px; }
-  .m-sub { color: var(--muted); margin: 0 0 16px; }
-  .m-tabs { display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: calc(var(--radius-sm) + 3px); background: var(--surface); border: 1px solid var(--border); width: max-content; }
-  .m-tabs span { padding: 5px 14px; border-radius: var(--radius-sm); color: var(--muted); font-weight: 500; }
-  .m-tabs span.on { background: var(--tab-on, var(--surface-2)); color: var(--text); box-shadow: var(--tab-shadow, none); }
-  .m-row { display: flex; align-items: center; gap: 10px; }
-  .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-  .m-src { padding: 6px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
-  .m-src.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--sel-glow, none); }
-  .m-shot { height: 70px; border-radius: calc(var(--radius) - 5px); position: relative; overflow: hidden; }
-  .m-cap { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 12px; white-space: nowrap; overflow: hidden; }
-  .m-cap i { width: 14px; height: 14px; border-radius: 4px; flex: none; display: block; }
-  .m-cap span { overflow: hidden; text-overflow: ellipsis; }
-  .m-src.on .m-cap { color: var(--text); font-weight: 600; }
-  .m-src:not(.on) .m-cap { color: var(--muted); }
-
-  /* fake screen contents */
-  .s1 { background: linear-gradient(180deg, #1d2333 0 14%, #283047 14% 100%); }
-  .s1::before { content: ""; position: absolute; left: 10%; top: 26%; width: 50%; height: 56%; border-radius: 4px; background: linear-gradient(160deg, #3c4a6b, #222a3d); }
-  .s1::after { content: ""; position: absolute; right: 8%; top: 30%; width: 28%; height: 40%; border-radius: 4px; background: #46557a; }
-  .s2 { background: radial-gradient(circle at 72% 38%, #ffd27a 0 7%, transparent 8%), linear-gradient(180deg, #2b1d3a 0%, #7a3b4f 46%, #e0875a 68%, #2a1a1a 69%, #120c0c 100%); }
-  .s3 { background: #0d0d0d; }
-  .s3::before { content: ""; position: absolute; inset: 18% 6% 24%; background: linear-gradient(180deg, #23384a, #0f1b24 60%, #2c4636); border-radius: 2px; }
-  .s3::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 10%; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #ff7a3d 0 38%, #444 38%); }
-  .s4 { background: #f2f2f2; }
-  .s4::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18%; background: #e1e1e1; }
-  .s4::after { content: ""; position: absolute; left: 10%; top: 30%; width: 62%; height: 52%; background: #1a1a1a; border-radius: 4px; border-bottom: 3px solid #d33; }
-  .s5 { background: linear-gradient(135deg, #1b1b22, #2a2232); }
-  .s5::before { content: ""; position: absolute; inset: 22% 18%; border-radius: 6px; background: radial-gradient(circle at 50% 50%, #9b7bd8, #3c2c5c); }
-  .s6 { background: #e9e5dc; }
-  .s6::before { content: ""; position: absolute; left: 8%; top: 14%; width: 26%; height: 72%; background: #d6d0c3; border-radius: 3px; }
-  .s6::after { content: ""; position: absolute; left: 40%; top: 14%; width: 52%; height: 72%; background: repeating-linear-gradient(180deg, #c9c2b3 0 3px, transparent 3px 9px); }
-
-  .m-preview { border-radius: var(--radius); overflow: hidden; position: relative; aspect-ratio: 16 / 9; background: radial-gradient(circle at 72% 38%, #ffd27a 0 5%, #ffb36a55 6%, transparent 14%), linear-gradient(180deg, #2b1d3a 0%, #7a3b4f 46%, #e0875a 66%, #2a1a1a 67%, #120c0c 100%); border: 1px solid var(--border); }
-  .m-preview::after { content: ""; position: absolute; left: 0; right: 0; bottom: 33%; height: 18%; background: linear-gradient(180deg, transparent, #00000055); clip-path: polygon(0 100%, 8% 40%, 16% 70%, 27% 20%, 38% 65%, 52% 35%, 63% 75%, 75% 30%, 88% 60%, 100% 45%, 100% 100%); }
-  .m-badge { position: absolute; left: 10px; top: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; background: #000000a0; color: #fff; font: 600 10.5px var(--font); letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(6px); }
-  .m-badge i { width: 6px; height: 6px; border-radius: 50%; background: #ff5a5a; display: block; }
-  .m-res { position: absolute; right: 10px; bottom: 10px; z-index: 1; padding: 3px 8px; border-radius: 6px; background: #000000a0; color: #fff; font: 500 11px var(--font-mono); }
-
-  .m-meter { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
-  .m-meter .lbl { color: var(--muted); font-size: 12px; width: 92px; flex: none; }
-  .m-seg { flex: 1; display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; }
-  .m-seg i { height: 10px; border-radius: 2px; background: var(--meter-off); display: block; }
-  .m-seg i.on { background: var(--meter-on); }
-  .m-seg i.hi { background: var(--meter-hi); }
-  .m-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .m-chip { padding: 3px 9px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); font: 500 11.5px var(--font-mono); color: var(--muted); }
-  .m-note { display: flex; gap: 10px; margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-text); font-size: 12.5px; }
-  .m-note b { display: block; color: var(--note-title, var(--note-text)); }
-  .m-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-
-  .m-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--btn-h); padding: 0 16px; border-radius: var(--btn-radius, var(--radius-sm)); font: 600 13px var(--font); border: 1px solid var(--border); background: var(--surface); color: var(--text); white-space: nowrap; }
-  .m-btn.primary { background: var(--accent-bg, var(--accent)); border-color: transparent; color: var(--accent-text); box-shadow: var(--accent-shadow, none); }
-  .m-btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
-  .m-btn.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
-  .m-btn kbd { font: 500 11px var(--font-mono); opacity: .7; }
-  .m-input { display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 12px; min-width: 200px; border-radius: var(--btn-radius, var(--radius-sm)); background: var(--input-bg, var(--surface)); border: 1px solid var(--border); font: 500 13px var(--font-mono); letter-spacing: .08em; color: var(--text); }
-  .m-input.focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
-  .m-comp { padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--bg); border-top: 1px solid var(--border); }
 
   /* ===== V1 Cinema ===== */
   .v1 { --bg: #121214; --titlebar: #0d0d0f; --surface: #1b1b1f; --surface-2: #2a2a30; --border: #2a2a2f; --text: #f3efe8; --muted: #9a958c;
@@ -218,54 +135,7 @@
   <a href="#v1">1 · Cinema</a><a href="#v2">2 · Paper</a><a href="#v3">3 · Aurora</a><a href="#v4">4 · Terminal</a><a href="#v5">5 · Matinée</a><a href="#pick">Сравнение</a>
 </nav>
 
-<!-- The mock is defined once in a <template> and cloned into each variant by the script at the bottom. -->
-<template id="mock">
-  <div class="m-title">
-    <span class="m-lights"><i></i><i></i><i></i></span>
-    <span class="m-brand">watchpair</span>
-    <span class="m-code"><b>K7QM-9XHP-2RTD</b><span class="m-iconbtn">⧉</span></span>
-    <span class="m-sp"></span>
-    <span class="m-pill"><span class="d"></span>Connected <small>· 24 ms</small></span>
-    <span class="m-iconbtn">⚙</span>
-  </div>
-  <div class="m-body">
-    <div>
-      <h3 class="m-h">Choose what to share</h3>
-      <p class="m-sub">Your peer sees exactly this, with system audio.</p>
-      <div class="m-row">
-        <div class="m-tabs"><span class="on">Screens</span><span>Windows</span></div>
-        <span class="m-sp"></span>
-        <span class="m-btn ghost">↻ Refresh</span>
-      </div>
-      <div class="m-grid">
-        <div class="m-src"><div class="m-shot s1"></div><div class="m-cap"><i style="background:#5d6b92"></i><span>Built-in Retina</span></div></div>
-        <div class="m-src on"><div class="m-shot s2"></div><div class="m-cap"><i style="background:#e0875a"></i><span>LG UltraFine</span></div></div>
-        <div class="m-src"><div class="m-shot s3"></div><div class="m-cap"><i style="background:#ff7a3d"></i><span>VLC — movie.mkv</span></div></div>
-        <div class="m-src"><div class="m-shot s4"></div><div class="m-cap"><i style="background:#d33"></i><span>YouTube — Chrome</span></div></div>
-        <div class="m-src"><div class="m-shot s5"></div><div class="m-cap"><i style="background:#9b7bd8"></i><span>IINA</span></div></div>
-        <div class="m-src"><div class="m-shot s6"></div><div class="m-cap"><i style="background:#c9c2b3"></i><span>Notes</span></div></div>
-      </div>
-    </div>
-    <div>
-      <div class="m-preview"><span class="m-badge"><i></i>Preview · muted</span><span class="m-res">2560×1440 · 60</span></div>
-      <div class="m-meter"><span class="lbl">System audio</span><div class="m-seg">
-        <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hi"></i><i class="hi"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div></div>
-      <div class="m-chips"><span class="m-chip">H.264 · hw</span><span class="m-chip">60 fps</span><span class="m-chip">stereo 48 kHz</span></div>
-      <div class="m-note"><span>♪</span><div><b>No system audio yet</b>Play something to check that your peer will hear it.</div></div>
-      <div class="m-actions"><span class="m-btn">Cancel</span><span class="m-btn primary">Start sharing <kbd>↵</kbd></span></div>
-    </div>
-  </div>
-  <div class="m-comp">
-    <span class="m-btn primary">Create session</span>
-    <span class="m-btn">Copy code</span>
-    <span class="m-btn ghost">Leave</span>
-    <span class="m-btn danger">Stop sharing</span>
-    <span class="m-input focus">K7QM-9XHP-</span>
-    <span class="m-pill warn"><span class="d"></span>Reconnecting… <small>12 s</small></span>
-    <span class="m-pill bad"><span class="d"></span>Disconnected</span>
-  </div>
-</template>
+
 
 <!-- V1 -->
 <section class="variant" id="v1">
@@ -344,9 +214,6 @@
 
 <footer>watchpair · design. Экран соответствует S4 в <a href="screens.html#s4">схеме экранов</a>. Тексты интерфейса — черновые.</footer>
 </div>
-<script>
-  const tpl = document.getElementById('mock');
-  for (const el of document.querySelectorAll('[data-mock]')) el.appendChild(tpl.content.cloneNode(true));
-</script>
+<script src="assets/mock.js"></script>
 </body>
 </html>

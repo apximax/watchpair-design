@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>watchpair · Cinema × Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mock.css">
+<style>
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+  .nav a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 13px; }
+  .nav a:hover { border-color: #3b4352; text-decoration: none; }
+  .variant { margin-top: 72px; scroll-margin-top: 20px; }
+  .vhead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .vhead .num { font: 600 13px ui-monospace, Menlo, monospace; color: var(--dim); }
+  .vhead h2 { margin: 0; }
+  .fonttag { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .fonttag.sys { color: var(--done); border-color: color-mix(in srgb, var(--done) 45%, transparent); }
+  .mood { color: #c9ccd4; max-width: 820px; margin: 8px 0 18px; }
+  .spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .spec .panel { padding: 14px 16px; }
+  .spec .k { color: var(--dim); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .sw { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sw span { display: flex; flex-direction: column; gap: 4px; font: 10.5px ui-monospace, Menlo, monospace; color: var(--muted); }
+  .sw i { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #ffffff1a; display: block; }
+  .spec ul { margin: 0; padding-left: 16px; color: #c9ccd4; font-size: 13px; }
+  .stage { border-radius: 16px; padding: 28px; overflow-x: auto; }
+  .stage-inner { min-width: 940px; }
+  .section { margin-top: 90px; }
+
+  :root {
+    --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --sys-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --sys-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  }
+
+  /* ===== H1 Cinema Glass ===== */
+  .h1 { --bg: #16121299; --titlebar: #ffffff06; --surface: #ffffff0b; --surface-2: #ffffff1c; --border: #ffffff17; --text: #f6efe6; --muted: #aaa093;
+        --accent: #ffa63d; --accent-bg: linear-gradient(135deg, #ffc061, #ff7a3d); --accent-text: #1c0f04; --accent-shadow: 0 8px 26px #ff8a3d55, inset 0 1px 0 #ffffff66;
+        --ok: #6ee7a8; --warn: #ffc061; --bad: #ff7a7a; --meter-off: #ffffff12; --meter-on: #ffb04d; --meter-hi: #ff6a3d;
+        --note-bg: #ffc06114; --note-border: #ffc06133; --note-text: #efd6a8; --note-title: #ffd38a;
+        --danger-bg: #ff7a7a1a; --danger-border: #ff7a7a40; --danger-text: #ffb3b3;
+        --font: var(--sys); --font-head: var(--sys-head); --font-mono: var(--sys-mono);
+        --radius: 16px; --radius-sm: 12px; --btn-h: 38px; --btn-radius: 999px; --win-radius: 20px;
+        --sel-glow: 0 0 28px #ff9a3d50; --light: #ffffff24;
+        backdrop-filter: blur(26px) saturate(150%); }
+  .h1 .m-seg i.on { background: linear-gradient(180deg, #ffd08a, #ff9a3d); }
+  .stage.s-h1 { background: radial-gradient(circle at 18% 18%, #ff8a3d 0, transparent 38%), radial-gradient(circle at 85% 25%, #b0326a 0, transparent 36%), radial-gradient(circle at 55% 105%, #ffb547 0, transparent 42%), #0c0a0b; }
+
+  /* ===== H2 Dusk ===== */
+  .h2 { --bg: #15121a; --titlebar: #110e15; --surface: #1d1923; --surface-2: #2b2533; --border: #2c2634; --text: #f5eef3; --muted: #a197a6;
+        --accent: #ff8a5c; --accent-bg: linear-gradient(120deg, #ffb547, #ff5c8a); --accent-text: #1d0a10; --accent-shadow: 0 8px 24px #ff6a7a40, inset 0 1px 0 #ffffff55;
+        --ok: #5eead4; --warn: #ffb547; --bad: #ff6b8b; --meter-off: #26212d; --meter-on: #ff9a5c; --meter-hi: #ff5c8a;
+        --note-bg: #ffb54712; --note-border: #ffb54730; --note-text: #f0d3a8; --note-title: #ffcf85;
+        --danger-bg: #2a1420; --danger-border: #522036; --danger-text: #ff9bb8;
+        --font: Manrope, system-ui, sans-serif; --font-head: "Space Grotesk", Manrope, sans-serif;
+        --radius: 14px; --radius-sm: 10px; --btn-h: 38px; --win-radius: 16px;
+        --sel-glow: 0 0 24px #ff6a7a35; --light: #342d3d; }
+  .h2 .m-seg i.on { background: linear-gradient(180deg, #ffb547, #ff7a6a); }
+  .h2 .m-src.on { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(120deg, #ffb547, #ff5c8a) border-box; box-shadow: var(--sel-glow); }
+  .stage.s-h2 { background: radial-gradient(ellipse at 50% -10%, #ff7a5c55, transparent 55%), radial-gradient(ellipse at 100% 100%, #ff5c8a30, transparent 50%), #0d0b10; }
+
+  /* ===== H3 Night Aurora ===== */
+  .h3 { --bg: #0e1226b8; --titlebar: #ffffff07; --surface: #ffffff0c; --surface-2: #ffffff1e; --border: #ffffff1a; --text: #eef0ff; --muted: #a3a8cc;
+        --accent: #f5a524; --accent-text: #1a1206; --accent-shadow: 0 8px 26px #f5a52460, inset 0 1px 0 #ffffff66;
+        --ok: #5ef0c0; --warn: #f5a524; --bad: #ff7a9a; --meter-off: #ffffff14; --meter-on: #f5a524; --meter-hi: #ff6b3d;
+        --note-bg: #f5a52414; --note-border: #f5a52433; --note-text: #f3dca6; --note-title: #ffd48a;
+        --danger-bg: #ff7a9a1a; --danger-border: #ff7a9a40; --danger-text: #ffb3c4;
+        --font: var(--sys); --font-head: var(--sys-head); --font-mono: var(--sys-mono);
+        --radius: 16px; --radius-sm: 12px; --btn-h: 38px; --btn-radius: 999px; --win-radius: 20px;
+        --sel-glow: 0 0 28px #f5a52445; --light: #ffffff26;
+        backdrop-filter: blur(24px) saturate(140%); }
+  .stage.s-h3 { background: radial-gradient(circle at 15% 20%, #5b3cff 0, transparent 40%), radial-gradient(circle at 85% 30%, #00b3ff 0, transparent 38%), radial-gradient(circle at 50% 100%, #ff3c9e 0, transparent 45%), #0a0b18; }
+
+  /* ===== H4 Projector ===== */
+  .h4 { --bg: #111113; --titlebar: #ffffff05; --surface: #19191d; --surface-2: #2a2a31; --border: #26262c; --text: #f3efe8; --muted: #9a958c;
+        --accent: #f5a524; --accent-text: #1a1206; --accent-shadow: 0 0 0 1px #ffc36655, 0 10px 34px #f5a52466;
+        --ok: #4ade80; --warn: #f5a524; --bad: #f87171; --meter-off: #222227; --meter-on: #f5a524; --meter-hi: #ff6b3d;
+        --note-bg: #f5a52410; --note-border: #f5a52430; --note-text: #e9cf9f; --note-title: #ffd48a;
+        --danger-bg: #2a1414; --danger-border: #4d2222; --danger-text: #ff9b9b;
+        --font: var(--sys); --font-head: "Space Grotesk", var(--sys-head); --font-mono: var(--sys-mono);
+        --radius: 14px; --radius-sm: 10px; --btn-h: 38px; --win-radius: 16px;
+        --sel-glow: 0 0 30px #f5a52440; --light: #34343a; }
+  .h4 .m-title { backdrop-filter: blur(20px); }
+  .h4 .m-preview { box-shadow: 0 0 0 1px #f5a52422, 0 0 70px #f5a52426, 0 30px 60px #0008; }
+  .h4 .m-body { background: radial-gradient(ellipse 60% 80% at 78% 0%, #f5a52412, transparent 70%); }
+  .stage.s-h4 { background: radial-gradient(ellipse at 50% 0%, #2a2216, #0b0b0c 70%); }
+
+  /* ===== H5 Twilight ===== */
+  .h5 { --bg: #121214; --titlebar: #0d0d0f; --surface: #1b1b20; --surface-2: #2a2a32; --border: #2a2a31; --text: #f3efe8; --muted: #9b97a3;
+        --accent: #8b7bff; --accent-bg: #f5a524; --accent-text: #1a1206; --accent-shadow: 0 6px 20px #f5a52440, inset 0 1px 0 #ffffff55;
+        --ok: #5ef0c0; --warn: #f5a524; --bad: #ff7a9a; --meter-off: #24242b; --meter-on: #9b8bff; --meter-hi: #f5a524;
+        --note-bg: #8b7bff14; --note-border: #8b7bff38; --note-text: #cfc8ff; --note-title: #e3deff;
+        --danger-bg: #2a1420; --danger-border: #4d2236; --danger-text: #ffa3bd;
+        --font: Manrope, system-ui, sans-serif; --font-head: Manrope, system-ui, sans-serif;
+        --radius: 14px; --radius-sm: 10px; --btn-h: 38px; --btn-radius: 999px; --win-radius: 18px;
+        --sel-glow: 0 0 26px #8b7bff45; --tab-on: #8b7bff26; --light: #34343c; }
+  .h5 .m-seg i.on { background: linear-gradient(180deg, #b3a8ff, #7b6bff); }
+  .h5 .m-tabs span.on { color: #d9d3ff; }
+  .h5 .m-input.focus { border-color: #8b7bff; }
+  .stage.s-h5 { background: radial-gradient(ellipse at 20% 0%, #3a2f7a66, transparent 55%), radial-gradient(ellipse at 90% 100%, #f5a52430, transparent 50%), #0b0b0e; }
+
+  /* Fonts comparison */
+  .fonts { display: grid; gap: 12px; }
+  .frow { display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: center; padding: 18px 20px; background: #121214; border: 1px solid var(--line); border-radius: 12px; }
+  .frow .name { color: var(--muted); font-size: 13px; }
+  .frow .name b { color: var(--text); display: block; font-size: 14px; }
+  .frow .sample h4 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; color: #f3efe8; }
+  .frow .sample p { margin: 0; color: #a59d92; font-size: 13.5px; }
+  .frow .sample code { display: inline-block; margin-top: 8px; color: #f5a524; font-size: 13px; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <a class="brand" href="./"><b>watchpair</b> · design</a>
+  <span class="meta">v1 · 12.12.2026 · гибриды вариантов 1 и 3 со <a href="styles.html">страницы стилей</a></span>
+</header>
+
+<h1>Cinema × Aurora</h1>
+<p class="lead">Пять смесей двух понравившихся направлений на том же экране «Choose &amp; check». От Cinema взяты тёплый янтарь и графит, от Aurora — стекло, градиенты, свечение и кнопки-пилюли. В трёх вариантах только системные шрифты, их можно взять без подключения своих.</p>
+<nav class="nav">
+  <a href="#h1">1 · Cinema Glass</a><a href="#h2">2 · Dusk</a><a href="#h3">3 · Night Aurora</a><a href="#h4">4 · Projector</a><a href="#h5">5 · Twilight</a><a href="#fonts">Шрифты</a>
+</nav>
+
+<section class="variant" id="h1">
+  <div class="vhead"><span class="num">01</span><h2>Cinema Glass</h2><span class="fonttag sys">системный шрифт</span></div>
+  <p class="mood">Стекло из Aurora, но фон тёплый: янтарные и винные пятна света, как огни зала сквозь матовое стекло. Главная кнопка — градиент от янтаря к коралловому, кнопки-пилюли. Самый близкий к Aurora по эффекту, но в тёплой гамме Cinema.</p>
+  <div class="spec">
+    <div class="panel"><div class="k">Палитра</div><div class="sw"><span><i style="background:#161212"></i>#161212</span><span><i style="background:#f6efe6"></i>#f6efe6</span><span><i style="background:#ffc061"></i>#ffc061</span><span><i style="background:#ff7a3d"></i>#ff7a3d</span><span><i style="background:#b0326a"></i>#b0326a</span></div></div>
+    <div class="panel"><div class="k">Шрифт</div><ul><li>SF Pro (macOS) / Segoe UI (Windows)</li><li>Код: SF Mono / Cascadia Mono</li></ul></div>
+    <div class="panel"><div class="k">Форма и эффекты</div><ul><li>Радиус 16 / 12, кнопки-пилюли</li><li>Стекло: blur 26, окно 20</li></ul></div>
+  </div>
+  <div class="stage s-h1"><div class="stage-inner"><div class="m h1" data-mock></div></div></div>
+</section>
+
+<section class="variant" id="h2">
+  <div class="vhead"><span class="num">02</span><h2>Dusk</h2><span class="fonttag">Manrope + Space Grotesk</span></div>
+  <p class="mood">Без стекла, плотные поверхности, как у Cinema. Градиент от Aurora, но закатный: от янтаря к малиновому, на главной кнопке и рамке выбранного источника. База чуть сливовая, а не нейтрально-серая. Заголовки геометричные, как в Aurora.</p>
+  <div class="spec">
+    <div class="panel"><div class="k">Палитра</div><div class="sw"><span><i style="background:#15121a"></i>#15121a</span><span><i style="background:#1d1923"></i>#1d1923</span><span><i style="background:#f5eef3"></i>#f5eef3</span><span><i style="background:#ffb547"></i>#ffb547</span><span><i style="background:#ff5c8a"></i>#ff5c8a</span></div></div>
+    <div class="panel"><div class="k">Шрифт</div><ul><li>Заголовки: Space Grotesk</li><li>Текст: Manrope</li></ul></div>
+    <div class="panel"><div class="k">Форма и эффекты</div><ul><li>Радиус 14 / 10, обычные кнопки</li><li>Градиентная рамка у выбранного</li></ul></div>
+  </div>
+  <div class="stage s-h2"><div class="stage-inner"><div class="m h2" data-mock></div></div></div>
+</section>
+
+<section class="variant" id="h3">
+  <div class="vhead"><span class="num">03</span><h2>Night Aurora</h2><span class="fonttag sys">системный шрифт</span></div>
+  <p class="mood">Холодная ночная Aurora целиком: стекло, сине-фиолетовый фон. Но акцент один, тёплый янтарь из Cinema, без градиентов. Тёплое на холодном сразу притягивает взгляд к главной кнопке и статусу.</p>
+  <div class="spec">
+    <div class="panel"><div class="k">Палитра</div><div class="sw"><span><i style="background:#0e1226"></i>#0e1226</span><span><i style="background:#eef0ff"></i>#eef0ff</span><span><i style="background:#f5a524"></i>#f5a524</span><span><i style="background:#5b3cff"></i>#5b3cff</span><span><i style="background:#00b3ff"></i>#00b3ff</span></div></div>
+    <div class="panel"><div class="k">Шрифт</div><ul><li>SF Pro / Segoe UI</li><li>Код: SF Mono / Cascadia Mono</li></ul></div>
+    <div class="panel"><div class="k">Форма и эффекты</div><ul><li>Радиус 16 / 12, кнопки-пилюли</li><li>Стекло: blur 24, окно 20</li></ul></div>
+  </div>
+  <div class="stage s-h3"><div class="stage-inner"><div class="m h3" data-mock></div></div></div>
+</section>
+
+<section class="variant" id="h4">
+  <div class="vhead"><span class="num">04</span><h2>Projector</h2><span class="fonttag">системный + Space Grotesk в заголовках</span></div>
+  <p class="mood">Это Cinema, а от Aurora взят только свет. Плотные графитовые поверхности, но превью и главная кнопка светятся янтарём, как луч проектора, и сверху справа падает мягкий блик. Стекло только в шапке. Эффектов почти нет, поэтому видеокарта свободна для трансляции.</p>
+  <div class="spec">
+    <div class="panel"><div class="k">Палитра</div><div class="sw"><span><i style="background:#111113"></i>#111113</span><span><i style="background:#19191d"></i>#19191d</span><span><i style="background:#f3efe8"></i>#f3efe8</span><span><i style="background:#f5a524"></i>#f5a524</span><span><i style="background:#ff6b3d"></i>#ff6b3d</span></div></div>
+    <div class="panel"><div class="k">Шрифт</div><ul><li>Заголовки: Space Grotesk</li><li>Текст и код: системные</li></ul></div>
+    <div class="panel"><div class="k">Форма и эффекты</div><ul><li>Радиус 14 / 10, обычные кнопки</li><li>Свечение превью и кнопки</li></ul></div>
+  </div>
+  <div class="stage s-h4"><div class="stage-inner"><div class="m h4" data-mock></div></div></div>
+</section>
+
+<section class="variant" id="h5">
+  <div class="vhead"><span class="num">05</span><h2>Twilight</h2><span class="fonttag">Manrope</span></div>
+  <p class="mood">Графитовая основа Cinema и два акцента с разными ролями. Янтарь отвечает за действие: главная кнопка, предупреждения о звуке. Фиолетовый из Aurora отвечает за выбор и фокус: выбранный источник, вкладка, индикатор звука, поле ввода, подсказки. Кнопки-пилюли, без стекла.</p>
+  <div class="spec">
+    <div class="panel"><div class="k">Палитра</div><div class="sw"><span><i style="background:#121214"></i>#121214</span><span><i style="background:#1b1b20"></i>#1b1b20</span><span><i style="background:#f3efe8"></i>#f3efe8</span><span><i style="background:#f5a524"></i>#f5a524</span><span><i style="background:#8b7bff"></i>#8b7bff</span></div></div>
+    <div class="panel"><div class="k">Шрифт</div><ul><li>Manrope 400–800</li><li>Код: JetBrains Mono</li></ul></div>
+    <div class="panel"><div class="k">Форма и эффекты</div><ul><li>Радиус 14 / 10, кнопки-пилюли</li><li>Фиолетовое свечение выбора</li></ul></div>
+  </div>
+  <div class="stage s-h5"><div class="stage-inner"><div class="m h5" data-mock></div></div></div>
+</section>
+
+<section class="section" id="fonts">
+  <h2>Шрифты: системные или свои</h2>
+  <p class="lead">Системный шрифт — это SF Pro на macOS и Segoe UI на Windows. Оба хорошие и читаемые, и ничего подключать не нужно. Минус в том, что на двух платформах приложение выглядит немного по-разному. Ниже одна и та же строка разными шрифтами. Системный показан так, как он выглядит на твоём компьютере.</p>
+  <div class="fonts" style="margin-top:18px">
+    <div class="frow"><div class="name"><b>Системный</b>SF Pro / Segoe UI</div><div class="sample" style="font-family:var(--sys)"><h4 style="font-family:var(--sys-head)">Choose what to share</h4><p>Your peer sees exactly this, with system audio.</p><code style="font-family:var(--sys-mono)">K7QM-9XHP-2RTD</code></div></div>
+    <div class="frow"><div class="name"><b>Manrope</b>свой, ~40 КБ на начертание</div><div class="sample" style="font-family:Manrope"><h4>Choose what to share</h4><p>Your peer sees exactly this, with system audio.</p><code style="font-family:'JetBrains Mono'">K7QM-9XHP-2RTD</code></div></div>
+    <div class="frow"><div class="name"><b>Space Grotesk</b>свой, только для заголовков</div><div class="sample" style="font-family:var(--sys)"><h4 style="font-family:'Space Grotesk'">Choose what to share</h4><p>Your peer sees exactly this, with system audio.</p><code style="font-family:var(--sys-mono)">K7QM-9XHP-2RTD</code></div></div>
+    <div class="frow"><div class="name"><b>Inter</b>свой, нейтральный</div><div class="sample" style="font-family:Inter"><h4>Choose what to share</h4><p>Your peer sees exactly this, with system audio.</p><code style="font-family:'JetBrains Mono'">K7QM-9XHP-2RTD</code></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <ul class="qa">
+      <li><b>Системный шрифт:</b> одна строка в CSS (<code>font-family: system-ui, …</code>), ноль файлов и ноль настроек CSP.</li>
+      <li><b>Свой шрифт:</b> тоже немного работы. Ставится <code>npm i @fontsource-variable/manrope</code>, импортируется одной строкой в renderer, а Vite сам кладёт файлы шрифта в сборку. CSP менять не нужно, потому что шрифт грузится из самого приложения (<code>'self'</code>). Сборка вырастет примерно на 50–100 КБ.</li>
+      <li><b>Компромисс:</b> системный шрифт для всего текста и свой только для заголовков (как в Projector). Характер появляется там, где он заметен.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>watchpair · design. Экран соответствует S4 в <a href="screens.html#s4">схеме экранов</a>. Исходные варианты на <a href="styles.html">странице стилей</a>.</footer>
+</div>
+<script src="assets/mock.js"></script>
+</body>
+</html>
