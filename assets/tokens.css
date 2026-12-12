@@ -36,6 +36,8 @@
   --danger-border: #ff7a9a40;
   --danger-text: #ffb3c4;
   --thumb-bg: #00000066;
+  --overlay-bg: #000000a0; /* badges over video */
+  --overlay-text: #ffffff;
   --theme-cool: linear-gradient(135deg, #5b3cff, #00b3ff);
   --theme-warm: linear-gradient(135deg, #ffc061, #ff7a3d);
 }
