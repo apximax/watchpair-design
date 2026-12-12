@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>watchpair · темы</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mock.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  .switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); margin-top: 24px; }
+  .switch button { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .switch button[aria-pressed="true"] { background: #2a303b; color: var(--text); }
+  .stage { margin-top: 20px; border-radius: 16px; padding: 28px; overflow-x: auto; background: var(--backdrop); transition: background .4s; }
+  .stage-inner { min-width: 940px; }
+  .stage .m { backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); }
+  .stage .m-seg i.on { background: var(--meter-on); }
+  table.tok { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.tok th, table.tok td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.tok th { color: var(--muted); font-weight: 500; }
+  table.tok code { font-size: 12px; color: #dfe2e8; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; }
+  .chip i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid #ffffff22; display: inline-block; flex: none; }
+  .chip span { font: 11.5px ui-monospace, Menlo, monospace; color: var(--muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .probe { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <a class="brand" href="./"><b>watchpair</b> · design</a>
+  <span class="meta">решение 12.12.2026 · из <a href="hybrids.html">Cinema × Aurora</a></span>
+</header>
+
+<h1>Темы приложения</h1>
+<p class="lead">В приложении две темы, переключаются в настройках. <b>Night Aurora</b> (по умолчанию): холодное стекло и один тёплый янтарный акцент. <b>Cinema Glass</b>: тёплое стекло и градиент от янтаря к коралловому. Форма, шрифты и эффекты у тем общие, отличаются только цвета.</p>
+
+<div class="switch" role="group" aria-label="Тема">
+  <button type="button" data-set="night-aurora" aria-pressed="true">Night Aurora</button>
+  <button type="button" data-set="cinema-glass" aria-pressed="false">Cinema Glass</button>
+</div>
+
+<div class="stage" id="stage" data-theme="night-aurora"><div class="stage-inner"><div class="m" data-mock></div></div></div>
+
+<h2>Как это устроено в приложении</h2>
+<div class="cols">
+  <div class="panel">
+    <h3>Переключатель</h3>
+    <ul class="qa">
+      <li>Settings (S11) → <b>Theme</b>: Night Aurora / Cinema Glass.</li>
+      <li>Тема применяется сразу, без перезапуска, и запоминается локально, отдельно для каждого экземпляра (<code>--instance</code>).</li>
+      <li>По умолчанию Night Aurora.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Токены</h3>
+    <ul class="qa">
+      <li>Все цвета, радиусы и шрифты — CSS-переменные в <a href="assets/tokens.css"><code>tokens.css</code></a>.</li>
+      <li>Тема — атрибут <code>data-theme</code> на <code>&lt;html&gt;</code>. Компоненты используют только переменные, без жёстко заданных цветов.</li>
+      <li>Третья тема — это ещё один блок переменных.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Решения</h3>
+    <ul class="qa">
+      <li>Шрифты системные: SF Pro / Segoe UI, код в SF Mono / Cascadia Mono. Свои файлы шрифтов не нужны.</li>
+      <li>Цветной фон рисуется внутри окна. Нативные <code>vibrancy</code> и <code>acrylic</code> не используются: через них просвечивал бы фильм.</li>
+      <li>Предупреждения лимонного цвета, чтобы не совпадать с янтарным акцентом.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Токены двух тем</h2>
+<div class="panel"><table class="tok" id="tok"><tr><th>Токен</th><th>Night Aurora</th><th>Cinema Glass</th></tr></table></div>
+
+<footer>watchpair · design. Экран — S4 из <a href="screens.html#s4">схемы экранов</a>. Источник токенов: <a href="assets/tokens.css">assets/tokens.css</a>.</footer>
+</div>
+
+<div class="probe"><div data-theme="night-aurora"><div class="m" id="p1"></div></div><div data-theme="cinema-glass"><div class="m" id="p2"></div></div></div>
+
+<script src="assets/mock.js"></script>
+<script>
+  const stage = document.getElementById('stage');
+  const buttons = document.querySelectorAll('.switch button');
+  function setTheme(name) {
+    stage.dataset.theme = name;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.set === name));
+    history.replaceState(null, '', '#' + name);
+  }
+  for (const b of buttons) b.addEventListener('click', () => setTheme(b.dataset.set));
+  if (location.hash === '#cinema-glass') setTheme('cinema-glass');
+
+  // Token table, read from the live CSS so it always matches tokens.css.
+  const names = ['--bg', '--surface', '--surface-2', '--border', '--text', '--muted', '--accent', '--accent-bg', '--accent-text', '--meter-on', '--meter-hi', '--ok', '--warn', '--bad', '--backdrop', '--radius', '--radius-sm', '--btn-radius', '--btn-h', '--glass-blur', '--font'];
+  const a = getComputedStyle(document.getElementById('p1'));
+  const c = getComputedStyle(document.getElementById('p2'));
+  const cell = (v) => {
+    const isColor = /^(#|rgb|linear|radial)/.test(v);
+    const esc = v.replace(/</g, '&lt;');
+    return isColor ? `<span class="chip"><i style="background:${v}"></i><span title="${esc}">${esc}</span></span>` : `<code>${esc}</code>`;
+  };
+  const tbl = document.getElementById('tok');
+  for (const n of names) {
+    const va = a.getPropertyValue(n).trim(), vc = c.getPropertyValue(n).trim();
+    const same = va === vc;
+    tbl.insertAdjacentHTML('beforeend', `<tr><td><code>${n}</code></td><td>${cell(va)}</td><td>${same ? '<span class="meta">общий</span>' : cell(vc)}</td></tr>`);
+  }
+</script>
+</body>
+</html>

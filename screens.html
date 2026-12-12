@@ -71,7 +71,7 @@
 
   <g class="node launch"><rect x="20" y="220" width="150" height="60" rx="10"/><text x="35" y="246">Запуск</text><text class="sub" x="35" y="264">главное окно</text></g>
 
-  <a href="#s11"><g class="node plan"><rect x="235" y="40" width="150" height="60" rx="10"/><text x="250" y="66">S11 Settings</text><text class="sub" x="250" y="84">Nostr/MQTT, уведомл.</text></g></a>
+  <a href="#s11"><g class="node plan"><rect x="235" y="40" width="150" height="60" rx="10"/><text x="250" y="66">S11 Settings</text><text class="sub" x="250" y="84">тема, сигналинг</text></g></a>
   <a href="#s1"><g class="node plan"><rect x="235" y="220" width="150" height="60" rx="10"/><text x="250" y="246">S1 Start</text><text class="sub" x="250" y="264">создать / войти</text></g></a>
   <a href="#s3"><g class="node plan"><rect x="235" y="400" width="150" height="60" rx="10"/><text x="250" y="426">S3 Manual</text><text class="sub" x="250" y="444">offer / answer</text></g></a>
 
@@ -451,6 +451,7 @@
   <div class="wf">
     <div class="tb"><i></i><i></i><i></i><span class="t">watchpair · Settings</span></div>
     <div class="body">
+      <div class="field"><span>Theme</span><span class="seg"><span class="on">Night Aurora</span><span>Cinema Glass</span></span></div>
       <div class="field"><span>Signaling</span><span class="seg"><span class="on">Nostr</span><span>MQTT</span></span></div>
       <div class="field"><span>Notifications when the window is in the background</span><span class="seg"><span class="on">On</span><span>Off</span></span></div>
       <div class="field" style="border:0"><span class="muted" style="font-size:11px">Both people must use the same signaling.</span><span class="muted" style="font-size:11px">v0.1.0</span></div>
@@ -462,9 +463,10 @@
     <ul>
       <li>Signaling: Nostr по умолчанию, MQTT как запасной. Если сигналинг у участников разный, через ~20 с в S2 появится подсказка.</li>
       <li>Переключатель системных уведомлений.</li>
+      <li>Theme: Night Aurora (по умолчанию) или Cinema Glass, применяется сразу. См. <a href="theme.html">темы</a>.</li>
       <li>Версия приложения. Пресетов качества нет: значения задаёт M3.</li>
     </ul>
-    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/22">#22</a> · <a href="https://github.com/apximax/watchpair/issues/47">#47</a></div>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/22">#22</a> · <a href="https://github.com/apximax/watchpair/issues/47">#47</a> · <a href="https://github.com/apximax/watchpair/issues/52">#52</a></div>
   </div>
 </section>
 
@@ -519,6 +521,7 @@
     <li>Добавлены: подсказка о сигналинге и ручном режиме через ~20 с, «Peer left», «Peer started sharing first», подтверждение выхода, системные уведомления, обрыв в ручном режиме.</li>
     <li>Из настроек убраны пресеты качества.</li>
     <li>Статусы обновлены: #9 и #10 сделаны.</li>
+    <li>Позже: в S11 добавлен выбор темы (<a href="theme.html">две темы</a>, #52).</li>
   </ul>
 </div>
 
