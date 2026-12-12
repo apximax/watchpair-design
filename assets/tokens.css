@@ -1,5 +1,6 @@
 /*
  * watchpair UI themes: design tokens.
+ * Mirror of the app's src/renderer/src/ui/theme/tokens.css (implemented in #52). Change both together.
  * Set data-theme on <html>: "night-aurora" (default) or "cinema-glass".
  * Both themes share shape, type and effects; they differ only in colour.
  * In the app the backdrop is the window background; panels are translucent over it.
@@ -15,6 +16,7 @@
 
   --radius: 16px;      /* cards, preview, source tiles */
   --radius-sm: 12px;   /* inputs, notes, tabs */
+  --radius-xs: 6px;    /* thumbnails, small chips */
   --btn-radius: 999px; /* pill buttons */
   --win-radius: 20px;  /* only for mockups; a real window uses the OS frame */
   --btn-h: 38px;
@@ -33,6 +35,9 @@
   --danger-bg: #ff7a9a1a;
   --danger-border: #ff7a9a40;
   --danger-text: #ffb3c4;
+  --thumb-bg: #00000066;
+  --theme-cool: linear-gradient(135deg, #5b3cff, #00b3ff);
+  --theme-warm: linear-gradient(135deg, #ffc061, #ff7a3d);
 }
 
 /* Night Aurora: cool glass, one warm accent */
