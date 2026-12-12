@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>watchpair · S2 лобби</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mock.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 24px; }
+  .switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+  .switch button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .switch button[aria-pressed="true"] { background: #2a303b; color: var(--text); }
+  .stage { margin-top: 18px; border-radius: 16px; padding: 28px; overflow-x: auto; background: var(--backdrop); transition: background .4s; }
+  .stage-inner { min-width: 900px; }
+  .stage .m { backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); }
+  .state-note { margin-top: 12px; color: var(--muted); font-size: 13.5px; min-height: 22px; }
+  [hidden] { display: none !important; }
+
+  /* ===== Lobby (S2) ===== */
+  .lb { position: relative; max-width: 760px; margin: 0 auto; padding: 34px 24px 26px; display: flex; flex-direction: column; gap: 18px; min-height: 520px; }
+  .lb-card { padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .lb-label { color: var(--muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .lb-coderow { display: flex; align-items: center; gap: 14px; margin: 8px 0 6px; flex-wrap: wrap; }
+  .lb-code { font: 600 34px var(--font-mono); letter-spacing: .1em; color: var(--text); }
+  .lb-code .dash { color: var(--muted); }
+  .lb-codehint { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .lb-copied { color: var(--ok); font-size: 12.5px; font-weight: 600; }
+
+  .lb-peers { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; }
+  .lb-peer { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); min-height: 72px; }
+  .lb-peer.empty { border-style: dashed; background: transparent; }
+  .lb-av { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; font-weight: 700; font-size: 14px; background: var(--surface-2); color: var(--text); }
+  .lb-av.me { background: var(--theme-cool, linear-gradient(135deg, #5b3cff, #00b3ff)); color: #fff; }
+  .lb-av.peer { background: var(--accent-bg); color: var(--accent-text); }
+  .lb-av.wait { background: transparent; border: 1.5px dashed var(--muted); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .lb-who b { display: block; font-size: 14px; }
+  .lb-who span { color: var(--muted); font-size: 12px; }
+  .lb-link { position: relative; height: 2px; margin: 0 10px; background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 10px); opacity: .5; }
+  .lb-link.on { opacity: 1; background: linear-gradient(90deg, transparent, var(--ok), transparent); box-shadow: 0 0 12px var(--ok); }
+  .lb-link span { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+  .lb-banner { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: var(--sel-glow); }
+  .lb-banner .m-shot { width: 96px; height: 54px; flex: none; }
+  .lb-banner .txt { flex: 1; }
+  .lb-banner .txt b { display: block; }
+  .lb-banner .txt span { color: var(--muted); font-size: 12px; }
+
+  .lb-hint { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--note-border); background: var(--note-bg); color: var(--note-text); font-size: 12.5px; }
+  .lb-hint b { color: var(--note-title); display: block; margin-bottom: 2px; }
+  .lb-hint a { color: var(--note-title); text-decoration: underline; }
+
+  .lb-actions { display: flex; align-items: center; gap: 10px; padding-top: 8px; }
+  .lb-actions .m-sp { flex: 1; }
+  .lb-again { display: inline-flex; align-items: center; gap: 10px; height: var(--btn-h); padding: 0 14px 0 5px; border-radius: var(--btn-radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px var(--font); white-space: nowrap; }
+  .lb-again .m-shot { width: 48px; height: 27px; border-radius: 999px; }
+  .lb-again small { color: var(--muted); font-weight: 500; }
+  .lb-actions .disabled { opacity: .45; }
+  .lb-caption { text-align: right; color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .lb-foot { margin-top: auto; }
+
+  .lb-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--overlay-bg, #000000a0); color: var(--overlay-text, #fff); font-size: 12.5px; backdrop-filter: blur(8px); }
+  .lb-toast i { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); display: block; }
+  .lb-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--surface-2); border-top-color: var(--accent); animation: spin 0.9s linear infinite; flex: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <a class="brand" href="./"><b>watchpair</b> · design</a>
+  <span class="meta">макет на согласование · 12.12.2026 · S2 из <a href="screens.html#s2">схемы экранов</a> · для #12</span>
+</header>
+
+<h1>S2 · Лобби сессии</h1>
+<p class="lead">Главный экран сессии. Здесь ждут второго человека, начинают трансляцию и возвращаются после неё. Переключай тему и состояние: экран один, меняется только его содержимое.</p>
+
+<div class="controls">
+  <div class="switch" id="themes" role="group" aria-label="Тема">
+    <button type="button" data-v="night-aurora" aria-pressed="true">Night Aurora</button>
+    <button type="button" data-v="cinema-glass" aria-pressed="false">Cinema Glass</button>
+  </div>
+  <div class="switch" id="states" role="group" aria-label="Состояние">
+    <button type="button" data-v="joining">Подключение</button>
+    <button type="button" data-v="waiting" aria-pressed="true">Ждём пира</button>
+    <button type="button" data-v="slow">Пира нет ~20 с</button>
+    <button type="button" data-v="connected">Пир подключён</button>
+    <button type="button" data-v="paused">Пир транслирует</button>
+    <button type="button" data-v="left">Пир вышел</button>
+  </div>
+</div>
+
+<div class="stage" id="stage" data-theme="night-aurora">
+ <div class="stage-inner">
+  <div class="m" id="mock" data-state="waiting">
+    <div class="m-title">
+      <span class="m-lights"><i></i><i></i><i></i></span>
+      <span class="m-brand">watchpair</span>
+      <span class="m-sp"></span>
+      <span class="m-pill warn" data-show="joining"><span class="lb-spin"></span>Joining…</span>
+      <span class="m-pill warn" data-show="waiting slow left"><span class="d"></span>Waiting for peer</span>
+      <span class="m-pill" data-show="connected paused"><span class="d"></span>Connected <small>· 24 ms</small></span>
+      <span class="m-theme" role="button" title="Switch theme" id="tsw"><i class="t-na"></i><i class="t-cg"></i></span>
+    </div>
+
+    <div class="lb">
+      <div class="lb-toast" data-show="left"><i></i>Peer left the session</div>
+
+      <section class="lb-card">
+        <div class="lb-label">Session code</div>
+        <div class="lb-coderow">
+          <span class="lb-code">K7QM<span class="dash">-</span>9XHP<span class="dash">-</span>2RTD</span>
+          <span class="m-btn" id="copy">⧉ Copy</span>
+          <span class="lb-copied" id="copied" hidden>Copied</span>
+        </div>
+        <p class="lb-codehint">Send it to the other person. It is also the session's password: share it only with them.</p>
+      </section>
+
+      <section class="lb-peers">
+        <div class="lb-peer"><span class="lb-av me">Y</span><div class="lb-who"><b>You</b><span>this computer</span></div></div>
+        <div class="lb-link" data-show="joining waiting slow left"><span data-show="joining">connecting to relays</span></div>
+        <div class="lb-link on" data-show="connected paused"><span>direct P2P</span></div>
+        <div class="lb-peer empty" data-show="joining waiting slow left"><span class="lb-av wait"></span><div class="lb-who"><b class="muted" style="color:var(--muted)">Waiting for the other person…</b><span>they join with the code</span></div></div>
+        <div class="lb-peer" data-show="connected paused"><span class="lb-av peer">P</span><div class="lb-who"><b>Peer</b><span data-show="connected">connected</span><span data-show="paused">sharing · paused for you</span></div></div>
+      </section>
+
+      <div class="lb-banner" data-show="paused">
+        <div class="m-shot s3"></div>
+        <div class="txt"><b>Peer is sharing VLC — movie.mkv</b><span>Paused for you, nothing is being sent. Watch to resume.</span></div>
+        <span class="m-btn primary">▶ Watch</span>
+      </div>
+
+      <div class="lb-hint" data-show="slow">
+        <span>⚠</span>
+        <div><b>Peer not showing up?</b>You use <b style="display:inline">Nostr</b> signaling: make sure the other person uses the same (Settings). If relays are blocked on your network, <a href="#">connect manually</a>.</div>
+      </div>
+
+      <div class="lb-foot">
+        <div class="lb-actions">
+          <span class="m-btn ghost">Leave</span>
+          <span class="m-sp"></span>
+          <span class="lb-again" data-dis="paused"><span class="m-shot s2"></span>Share again <small>LG UltraFine</small></span>
+          <span class="m-btn primary" data-dis="paused">Share screen</span>
+        </div>
+        <div class="lb-caption" data-show="paused">Peer is sharing. Only one stream at a time.</div>
+        <div class="lb-caption" data-show="joining waiting slow left">You can share now: it starts when the peer joins.</div>
+      </div>
+    </div>
+  </div>
+ </div>
+</div>
+<p class="state-note" id="note"></p>
+
+<h2>Как работает экран</h2>
+<div class="cols">
+  <div class="panel">
+    <h3>Код</h3>
+    <ul class="qa">
+      <li>Крупный код с кнопкой Copy: после нажатия на пару секунд появляется «Copied».</li>
+      <li>Подсказка напоминает, что код — это ещё и пароль сессии.</li>
+      <li>В лобби код только здесь. На других экранах (S4, S7, S8) он переезжает в шапку маленьким чипом.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Участники</h3>
+    <ul class="qa">
+      <li>Два слота: You и Peer, без ников (#50 после MVP).</li>
+      <li>Между ними линия: пунктир, пока ждём, и светящаяся линия «direct P2P», когда соединение есть.</li>
+      <li>Пустой слот пульсирует. Если пир вышел, слот снова пустой, сверху сообщение «Peer left the session» на несколько секунд.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Действия</h3>
+    <ul class="qa">
+      <li><b>Share screen</b> открывает S4 «Choose &amp; check».</li>
+      <li><b>Share again</b> с миниатюрой последнего источника начинает трансляцию сразу. Если источника больше нет, открывается S4.</li>
+      <li>Пока пира нет, обе кнопки работают: трансляция пойдёт, когда он подключится («Share when peer joins»).</li>
+      <li>Пока пир транслирует, обе кнопки неактивны. Если зритель нажал Stop watching, в лобби баннер с кнопкой <b>Watch</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Нужно согласовать</h2>
+<div class="panel">
+  <ul class="qa">
+    <li><b>1. Код в шапке на других экранах.</b> В лобби код крупно, в шапке его нет. На S4, S7 и S8 маленький чип с кодом в шапке. Предлагаю так.</li>
+    <li><b>2. «Share again» рядом с «Share screen».</b> Вторичная кнопка-пилюля с миниатюрой. Если последнего источника нет, кнопка скрыта. Предлагаю так.</li>
+    <li><b>3. Подсказка через ~20 с</b> показывается только тому, кто ждёт, и не исчезает, пока пир не подключится.</li>
+    <li><b>4. Линия «direct P2P».</b> В MVP соединение всегда прямое (TURN после MVP), поэтому подпись постоянная. Если кажется лишней, можно оставить только светящуюся линию.</li>
+  </ul>
+</div>
+
+<footer>watchpair · design. Экран S2 из <a href="screens.html#s2">схемы экранов</a>. Темы: <a href="theme.html">theme.html</a>.</footer>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const mock = document.getElementById('mock');
+  const notes = {
+    joining: 'Сразу после Create или Join: подключение к Nostr-релеям.',
+    waiting: 'Мы в комнате, второго человека пока нет. Источник можно выбрать заранее.',
+    slow: 'Пир не появляется ~20 с: подсказка про сигналинг и ручной режим.',
+    connected: 'Оба на месте, никто не транслирует. Сюда же возвращаются после Stop.',
+    paused: 'Пир транслирует, а ты нажал Stop watching: его отправка на паузе.',
+    left: 'Пир вышел: слот снова пустой, сообщение вверху на несколько секунд.',
+  };
+  function bind(groupId, apply) {
+    const buttons = document.querySelectorAll(`#${groupId} button`);
+    for (const b of buttons) b.addEventListener('click', () => {
+      for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
+      apply(b.dataset.v);
+    });
+  }
+  function setState(state) {
+    mock.dataset.state = state;
+    for (const el of mock.querySelectorAll('[data-show]')) el.hidden = !el.dataset.show.split(' ').includes(state);
+    for (const el of mock.querySelectorAll('[data-dis]')) el.classList.toggle('disabled', el.dataset.dis.split(' ').includes(state));
+    document.getElementById('note').textContent = notes[state];
+  }
+  function setTheme(theme) {
+    stage.dataset.theme = theme;
+    for (const b of document.querySelectorAll('#themes button')) b.setAttribute('aria-pressed', String(b.dataset.v === theme));
+  }
+  bind('states', setState);
+  bind('themes', setTheme);
+  document.getElementById('tsw').addEventListener('click', () => setTheme(stage.dataset.theme === 'night-aurora' ? 'cinema-glass' : 'night-aurora'));
+  document.getElementById('copy').addEventListener('click', () => {
+    const c = document.getElementById('copied'); c.hidden = false; setTimeout(() => (c.hidden = true), 1800);
+  });
+  // Deep link: lobby.html#state=paused&theme=cinema-glass
+  const params = new URLSearchParams(location.hash.slice(1));
+  const initial = params.get('state') in notes ? params.get('state') : 'waiting';
+  setState(initial);
+  for (const b of document.querySelectorAll('#states button')) b.setAttribute('aria-pressed', String(b.dataset.v === initial));
+  if (params.get('theme') === 'cinema-glass') setTheme('cinema-glass');
+</script>
+</body>
+</html>
