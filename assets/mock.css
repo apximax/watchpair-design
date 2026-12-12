@@ -90,3 +90,8 @@
 .m-theme .t-cg { background: linear-gradient(135deg, #ffc061, #ff7a3d); }
 .m-theme .t-na, [data-theme="cinema-glass"] .m-theme .t-cg { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text); }
 [data-theme="cinema-glass"] .m-theme .t-na { opacity: .55; box-shadow: none; }
+
+/* Language switch in the title bar (EN / UA), next to the theme switch */
+.m-lang { display: inline-flex; align-items: center; gap: 2px; height: 26px; padding: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font: 600 11px var(--font); letter-spacing: .04em; }
+.m-lang b, .m-lang i { font-style: normal; font-weight: 600; padding: 3px 8px; border-radius: 999px; color: var(--muted); }
+.m-lang b { background: var(--surface-2); color: var(--text); }
