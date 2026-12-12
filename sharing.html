@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>watchpair · S7 и S8: трансляция и просмотр</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mock.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
+  .switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+  .switch button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .switch button[aria-pressed="true"] { background: #2a303b; color: var(--text); }
+  .stage { margin-top: 18px; border-radius: 16px; padding: 28px; overflow-x: auto; background: var(--backdrop); transition: background .4s; }
+  .stage-inner { min-width: 960px; display: flex; gap: 22px; align-items: flex-start; }
+  .stage .m { backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); flex: 1; }
+  .state-note { margin-top: 12px; color: var(--muted); font-size: 13.5px; min-height: 22px; }
+  [hidden] { display: none !important; }
+
+  .movie { position: relative; overflow: hidden; background: radial-gradient(circle at 72% 38%, #ffd27a 0 5%, #ffb36a55 6%, transparent 14%), linear-gradient(180deg, #2b1d3a 0%, #7a3b4f 46%, #e0875a 66%, #2a1a1a 67%, #120c0c 100%); }
+  .movie::after { content: ""; position: absolute; left: 0; right: 0; bottom: 33%; height: 18%; background: linear-gradient(180deg, transparent, #00000055); clip-path: polygon(0 100%, 8% 40%, 16% 70%, 27% 20%, 38% 65%, 52% 35%, 63% 75%, 75% 30%, 88% 60%, 100% 45%, 100% 100%); }
+  .chip { padding: 3px 9px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); font: 500 11.5px var(--font-mono); color: var(--muted); }
+  .spin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #ffffff33; border-top-color: var(--accent); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .rec { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 30%, transparent); animation: rec 1.6s ease-in-out infinite; flex: none; }
+  @keyframes rec { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--bad) 8%, transparent); } }
+
+  /* ===== S7 sharing view ===== */
+  .sh { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; padding: 24px; }
+  .sh-card { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .sh-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .sh-head h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .sh-src { color: var(--muted); margin: 0 0 16px; }
+  .sh-src b { color: var(--text); }
+  .sh-preview { aspect-ratio: 16 / 9; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .sh-hidden { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+  .sh-hidden i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--ok); display: block; position: relative; }
+  .sh-hidden i::after { content: ""; position: absolute; inset: 3px; background: var(--ok); border-radius: 1px; }
+  .sh-side { display: flex; flex-direction: column; gap: 14px; }
+  .sh-peer { display: flex; align-items: center; gap: 12px; }
+  .sh-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--accent-bg); color: var(--accent-text); flex: none; }
+  .sh-peer b { display: block; }
+  .sh-peer span { color: var(--muted); font-size: 12px; }
+  .sh-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sh-stat { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); }
+  .sh-stat small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .sh-stat b { font: 600 17px var(--font-mono); }
+  .sh-stat em { font-style: normal; color: var(--muted); font-size: 11px; }
+  .sh-paused { padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--note-border); background: var(--note-bg); color: var(--note-text); font-size: 12.5px; }
+  .sh-paused b { color: var(--note-title); }
+  .sh-actions { display: flex; gap: 10px; margin-top: auto; }
+  .sh-actions .m-btn { flex: 1; height: 42px; }
+  .reconnect { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #0008; color: #fff; backdrop-filter: blur(4px); font-weight: 600; border-radius: inherit; }
+  .reconnect small { font-weight: 400; opacity: .8; }
+
+  /* tray / menu bar mock */
+  .tray { width: 290px; flex: none; }
+  .tray-bar { display: flex; justify-content: flex-end; align-items: center; gap: 14px; height: 26px; padding: 0 12px; border-radius: 8px 8px 0 0; background: #1e1e22e6; color: #ddd; font: 12px var(--font); }
+  .tray-icon { display: flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 5px; background: #ffffff26; }
+  .tray-icon i { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); display: block; }
+  .tray-menu { margin-top: 4px; padding: 6px 0; border-radius: 10px; background: #2a2a2ef2; border: 1px solid #ffffff1f; box-shadow: 0 16px 40px #0008; color: #eee; font: 13px var(--font); }
+  .tray-menu div { padding: 5px 14px; }
+  .tray-menu .dim { color: #9a9aa2; font-size: 12px; }
+  .tray-menu .warn { color: var(--note-title); font-size: 12px; }
+  .tray-menu hr { border: 0; height: 1px; background: #ffffff1a; margin: 5px 0; }
+  .tray-menu .stop { color: #ff8f8f; }
+  .tray-cap { margin-top: 10px; color: var(--muted); font-size: 12px; }
+
+  /* ===== S8 viewer ===== */
+  .vw { position: relative; height: 520px; }
+  .vw .movie { position: absolute; inset: 0; }
+  .vw-bar { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #0b0d14b8; border: 1px solid #ffffff1a; backdrop-filter: blur(14px); color: #fff; transition: opacity .3s; }
+  .vw-bar .m-pill { background: #ffffff14; border-color: #ffffff22; color: #fff; }
+  .vw-title { font-size: 12.5px; color: #ffffffcc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vw-title b { color: #fff; }
+  .vw-vol { display: flex; align-items: center; gap: 8px; color: #ffffffcc; font-size: 13px; }
+  .vw-slider { position: relative; width: 110px; height: 4px; border-radius: 2px; background: #ffffff33; }
+  .vw-slider b { position: absolute; left: 0; top: 0; bottom: 0; width: 72%; border-radius: 2px; background: var(--accent); }
+  .vw-slider i { position: absolute; left: 72%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; }
+  .vw-bar .m-btn { background: #ffffff14; border-color: #ffffff26; color: #fff; }
+  .vw-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; font-weight: 600; background: #000a; }
+  .vw-center small { font-weight: 400; opacity: .75; }
+  .vw-esc { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: #000a; color: #fff; font-size: 12px; }
+  .vw.idle .vw-bar { opacity: 0; }
+  .vw.idle { cursor: none; }
+  .m.full .m-title { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <a class="brand" href="./"><b>watchpair</b> · design</a>
+  <span class="meta">макеты на согласование · 12.12.2026 · S7 и S8 из <a href="screens.html#s7">схемы экранов</a> · для #14</span>
+</header>
+
+<h1>S7 · Трансляция и S8 · Просмотр</h1>
+<p class="lead">S7 видит тот, кто транслирует; S8 — тот, кто смотрит. Оба — виды главного окна (не отдельные окна). Переключай тему и состояния под каждым макетом.</p>
+
+<div class="controls">
+  <div class="switch" id="themes" role="group" aria-label="Тема">
+    <button type="button" data-v="night-aurora" aria-pressed="true">Night Aurora</button>
+    <button type="button" data-v="cinema-glass" aria-pressed="false">Cinema Glass</button>
+  </div>
+</div>
+
+<!-- ================= S7 ================= -->
+<h2>S7 · You're sharing</h2>
+<div class="controls">
+  <div class="switch" data-target="s7" role="group" aria-label="Состояние S7">
+    <button type="button" data-v="live" aria-pressed="true">Пир смотрит</button>
+    <button type="button" data-v="paused">Пир на паузе</button>
+    <button type="button" data-v="waiting">Ждём пира</button>
+    <button type="button" data-v="reconnecting">Переподключение</button>
+  </div>
+</div>
+<div class="stage theme-stage" data-theme="night-aurora">
+ <div class="stage-inner">
+  <div class="m" id="s7" data-state="live">
+    <div class="m-title">
+      <span class="m-lights"><i></i><i></i><i></i></span>
+      <span class="m-brand">watchpair</span>
+      <span class="m-code"><b>K7QM-9XHP-2RTD</b><span class="m-iconbtn">⧉</span></span>
+      <span class="m-sp"></span>
+      <span class="m-pill" data-show="live paused"><span class="d"></span>Connected <small>· 24 ms</small></span>
+      <span class="m-pill warn" data-show="waiting"><span class="d"></span>Waiting for peer</span>
+      <span class="m-pill warn" data-show="reconnecting"><span class="d"></span>Reconnecting… <small>18 s</small></span>
+      <span class="m-theme" role="button" title="Switch theme"><i class="t-na"></i><i class="t-cg"></i></span>
+    </div>
+    <div class="sh">
+      <section class="sh-card">
+        <div class="sh-head"><span class="rec"></span><h3>You're sharing</h3></div>
+        <p class="sh-src"><b>LG UltraFine</b> · 2560×1440 · 60 fps · system audio</p>
+        <div class="sh-preview movie" style="position:relative">
+          <div class="reconnect" data-show="reconnecting"><span class="spin"></span>Reconnecting…<small>Capture keeps running, the stream resumes by itself</small></div>
+        </div>
+        <div class="sh-hidden"><i></i>This window is hidden from your capture</div>
+      </section>
+      <section class="sh-side">
+        <div class="sh-card sh-peer">
+          <span class="sh-av">P</span>
+          <div data-show="live"><b>Peer is watching</b><span>direct P2P · H.264 hardware</span></div>
+          <div data-show="paused"><b>Peer isn't watching</b><span>Paused: nothing is being sent</span></div>
+          <div data-show="waiting"><b>Waiting for the peer</b><span>Sharing starts when they join</span></div>
+          <div data-show="reconnecting"><b>Connection lost</b><span>Trying the same room for ~30 s</span></div>
+        </div>
+        <div class="sh-paused" data-show="paused"><b>Paused for the peer.</b> They pressed Stop watching. Capture keeps running; the stream resumes the moment they press Watch.</div>
+        <div class="sh-stats" data-show="live">
+          <div class="sh-stat"><small>Frame rate</small><b>60</b> <em>fps</em></div>
+          <div class="sh-stat"><small>Bitrate</small><b>18.4</b> <em>Mbps</em></div>
+          <div class="sh-stat"><small>Latency</small><b>24</b> <em>ms</em></div>
+          <div class="sh-stat"><small>Packet loss</small><b>0.1</b> <em>%</em></div>
+        </div>
+        <div class="sh-actions">
+          <span class="m-btn">Change source</span>
+          <span class="m-btn danger">■ Stop sharing</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tray">
+    <div class="tray-bar"><span>⌘</span><span>Wi-Fi</span><span class="tray-icon"><i></i>wp</span><span>12:40</span></div>
+    <div class="tray-menu">
+      <div><b>● Sharing: LG UltraFine</b></div>
+      <div class="dim" data-tray="live paused">Connected · 24 ms</div>
+      <div class="dim" data-tray="waiting">Waiting for peer</div>
+      <div class="dim" data-tray="reconnecting">Reconnecting… 18 s</div>
+      <div class="warn" data-tray="paused">Peer isn't watching — paused</div>
+      <hr>
+      <div>Show watchpair</div>
+      <div class="stop">Stop sharing</div>
+    </div>
+    <p class="tray-cap">Строка меню macOS / трей Windows. Иконка есть только пока идёт трансляция (#45).</p>
+  </div>
+ </div>
+</div>
+<p class="state-note" id="s7-note"></p>
+
+<!-- ================= S8 ================= -->
+<h2>S8 · Viewer</h2>
+<div class="controls">
+  <div class="switch" data-target="s8" role="group" aria-label="Состояние S8">
+    <button type="button" data-v="controls" aria-pressed="true">Смотрим (мышь двигается)</button>
+    <button type="button" data-v="idle">Смотрим (панель скрыта)</button>
+    <button type="button" data-v="fullscreen">Полный экран</button>
+    <button type="button" data-v="starting">Видео ещё не пришло</button>
+    <button type="button" data-v="reconnecting">Переподключение</button>
+  </div>
+</div>
+<div class="stage theme-stage" data-theme="night-aurora">
+ <div class="stage-inner">
+  <div class="m" id="s8" data-state="controls">
+    <div class="m-title">
+      <span class="m-lights"><i></i><i></i><i></i></span>
+      <span class="m-brand">watchpair</span>
+      <span class="m-code"><b>K7QM-9XHP-2RTD</b><span class="m-iconbtn">⧉</span></span>
+      <span class="m-sp"></span>
+      <span class="m-pill" data-show="controls idle starting"><span class="d"></span>Connected <small>· 24 ms</small></span>
+      <span class="m-pill warn" data-show="reconnecting"><span class="d"></span>Reconnecting… <small>18 s</small></span>
+      <span class="m-theme" role="button" title="Switch theme"><i class="t-na"></i><i class="t-cg"></i></span>
+    </div>
+    <div class="vw" id="vw">
+      <div class="movie" data-show="controls idle fullscreen reconnecting"></div>
+      <div class="vw-esc" data-show="fullscreen">Press Esc to exit full screen</div>
+      <div class="vw-center" data-show="starting" style="background:#05060a"><span class="spin"></span>Starting stream…<small>Peer is sharing VLC — movie.mkv</small></div>
+      <div class="vw-center" data-show="reconnecting"><span class="spin"></span>Reconnecting…<small>The picture comes back by itself</small></div>
+      <div class="vw-bar" data-show="controls idle fullscreen starting reconnecting">
+        <span class="m-pill" data-show="controls idle fullscreen starting"><span class="d"></span>Connected</span>
+        <span class="m-pill warn" data-show="reconnecting"><span class="d"></span>Reconnecting…</span>
+        <span class="vw-title">Peer is sharing <b>VLC — movie.mkv</b></span>
+        <span class="m-sp"></span>
+        <span class="vw-vol">🔊 <span class="vw-slider"><b></b><i></i></span></span>
+        <span class="m-btn">Stop watching</span>
+        <span class="m-btn" title="Full screen (F11, double-click)" data-show="controls idle starting reconnecting">⛶</span>
+        <span class="m-btn" title="Exit full screen (Esc)" data-show="fullscreen">⤡</span>
+      </div>
+    </div>
+  </div>
+ </div>
+</div>
+<p class="state-note" id="s8-note"></p>
+
+<h2>Нужно согласовать</h2>
+<div class="panel">
+  <ul class="qa">
+    <li><b>1. S7: маленькое превью своего захвата.</b> Видно, что именно уходит пиру. Это локальный поток, он почти ничего не стоит. Предлагаю оставить.</li>
+    <li><b>2. S7: статистика (fps, битрейт, задержка, потери).</b> Карточки в S7 и поповер у статуса в шапке. Данные появятся с #20 (M3). В #14 предлагаю показывать только «Peer is watching / paused», а карточки добавить в #20.</li>
+    <li><b>3. S7: Change source во время трансляции.</b> Меняет поток без разрыва соединения (replaceTrack). Предлагаю сделать в #14, раз Choose &amp; check уже есть.</li>
+    <li><b>4. S8: панель внизу прячется через ~2,5 с без движения мыши</b> вместе с курсором. Двойной клик или F11 включают полный экран, Esc выключает. Громкость запоминается.</li>
+    <li><b>5. S8: окно само выходит на передний план,</b> когда пир начинает трансляцию, но не разворачивается на весь экран (решение из ревью).</li>
+  </ul>
+</div>
+
+<footer>watchpair · design. Экраны S7 и S8 из <a href="screens.html">схемы экранов</a>. Лобби: <a href="lobby.html">lobby.html</a>. Темы: <a href="theme.html">theme.html</a>.</footer>
+</div>
+
+<script>
+  const notes = {
+    s7: {
+      live: 'Пир смотрит: идёт трансляция, в шапке статус, справа данные о соединении.',
+      paused: 'Пир нажал Stop watching: захват продолжается, отправка на паузе (#46).',
+      waiting: '«Share when peer joins»: захват уже идёт, трансляция начнётся, когда пир войдёт.',
+      reconnecting: 'Связь пропала: захват держится, поток возобновится сам (#24).',
+    },
+    s8: {
+      controls: 'Мышь двигается: видна нижняя панель. Окно обычное, с шапкой приложения.',
+      idle: 'Мышь не двигается ~2,5 с: панель и курсор скрываются, остаётся только картинка.',
+      fullscreen: 'Полный экран (F11, двойной клик или ⛶): шапки нет, подсказка про Esc на пару секунд.',
+      starting: 'Пир начал трансляцию, видео ещё не пришло.',
+      reconnecting: 'Связь пропала: картинка затемнена, вернётся сама.',
+    },
+  };
+  function setState(id, state) {
+    const mock = document.getElementById(id);
+    mock.dataset.state = state;
+    for (const el of mock.querySelectorAll('[data-show]')) el.hidden = !el.dataset.show.split(' ').includes(state);
+    if (id === 's7') for (const el of document.querySelectorAll('[data-tray]')) el.hidden = !el.dataset.tray.split(' ').includes(state);
+    if (id === 's8') {
+      document.getElementById('vw').classList.toggle('idle', state === 'idle');
+      mock.classList.toggle('full', state === 'fullscreen');
+    }
+    document.getElementById(id + '-note').textContent = notes[id][state];
+  }
+  function setTheme(theme) {
+    for (const s of document.querySelectorAll('.theme-stage')) s.dataset.theme = theme;
+    for (const b of document.querySelectorAll('#themes button')) b.setAttribute('aria-pressed', String(b.dataset.v === theme));
+  }
+  for (const group of document.querySelectorAll('.switch[data-target]')) {
+    const buttons = group.querySelectorAll('button');
+    for (const b of buttons) b.addEventListener('click', () => {
+      for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
+      setState(group.dataset.target, b.dataset.v);
+    });
+  }
+  for (const b of document.querySelectorAll('#themes button')) b.addEventListener('click', () => setTheme(b.dataset.v));
+  for (const t of document.querySelectorAll('.m-theme')) t.addEventListener('click', () => setTheme(document.querySelector('.theme-stage').dataset.theme === 'night-aurora' ? 'cinema-glass' : 'night-aurora'));
+
+  // Deep link: sharing.html#s7=paused&s8=fullscreen&theme=cinema-glass
+  const params = new URLSearchParams(location.hash.slice(1));
+  for (const id of ['s7', 's8']) {
+    const want = params.get(id);
+    const state = want in notes[id] ? want : Object.keys(notes[id])[0];
+    setState(id, state);
+    for (const b of document.querySelectorAll(`.switch[data-target="${id}"] button`)) b.setAttribute('aria-pressed', String(b.dataset.v === state));
+  }
+  if (params.get('theme') === 'cinema-glass') setTheme('cinema-glass');
+</script>
+</body>
+</html>
