@@ -35,7 +35,7 @@
 </header>
 
 <h1>Темы приложения</h1>
-<p class="lead">В приложении две темы, переключаются в настройках. <b>Night Aurora</b> (по умолчанию): холодное стекло и один тёплый янтарный акцент. <b>Cinema Glass</b>: тёплое стекло и градиент от янтаря к коралловому. Форма, шрифты и эффекты у тем общие, отличаются только цвета.</p>
+<p class="lead">В приложении две темы, их можно переключать в шапке окна и в настройках. <b>Night Aurora</b> (по умолчанию): холодное стекло и один тёплый янтарный акцент. <b>Cinema Glass</b>: тёплое стекло и градиент от янтаря к коралловому. Форма, шрифты и эффекты у тем общие, отличаются только цвета.</p>
 
 <div class="switch" role="group" aria-label="Тема">
   <button type="button" data-set="night-aurora" aria-pressed="true">Night Aurora</button>
@@ -49,7 +49,8 @@
   <div class="panel">
     <h3>Переключатель</h3>
     <ul class="qa">
-      <li>Settings (S11) → <b>Theme</b>: Night Aurora / Cinema Glass.</li>
+      <li><b>В шапке окна</b>: переключатель из двух точек (холодная и тёплая) рядом с ⚙, активная тема обведена. Один клик меняет тему. Попробуй его на макете выше.</li>
+      <li><b>В настройках</b> (S11) → Theme: Night Aurora / Cinema Glass. Это то же значение, что и в шапке.</li>
       <li>Тема применяется сразу, без перезапуска, и запоминается локально, отдельно для каждого экземпляра (<code>--instance</code>).</li>
       <li>По умолчанию Night Aurora.</li>
     </ul>
@@ -90,6 +91,8 @@
     history.replaceState(null, '', '#' + name);
   }
   for (const b of buttons) b.addEventListener('click', () => setTheme(b.dataset.set));
+  // The switch in the mock's title bar works too.
+  stage.querySelector('.m-theme').addEventListener('click', () => setTheme(stage.dataset.theme === 'night-aurora' ? 'cinema-glass' : 'night-aurora'));
   if (location.hash === '#cinema-glass') setTheme('cinema-glass');
 
   // Token table, read from the live CSS so it always matches tokens.css.

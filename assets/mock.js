@@ -6,6 +6,7 @@ const MOCK_HTML = `
     <span class="m-code"><b>K7QM-9XHP-2RTD</b><span class="m-iconbtn">⧉</span></span>
     <span class="m-sp"></span>
     <span class="m-pill"><span class="d"></span>Connected <small>· 24 ms</small></span>
+    <span class="m-theme" role="button" title="Switch theme"><i class="t-na"></i><i class="t-cg"></i></span>
     <span class="m-iconbtn">⚙</span>
   </div>
   <div class="m-body">

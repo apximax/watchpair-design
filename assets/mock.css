@@ -82,3 +82,11 @@
 .m-input.focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .m-comp { padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--bg); border-top: 1px solid var(--border); }
 
+
+/* Theme switch in the title bar: two dots, the active theme is ringed */
+.m-theme { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+.m-theme i { width: 12px; height: 12px; border-radius: 50%; display: block; opacity: .55; }
+.m-theme .t-na { background: linear-gradient(135deg, #5b3cff, #00b3ff); }
+.m-theme .t-cg { background: linear-gradient(135deg, #ffc061, #ff7a3d); }
+.m-theme .t-na, [data-theme="cinema-glass"] .m-theme .t-cg { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text); }
+[data-theme="cinema-glass"] .m-theme .t-na { opacity: .55; box-shadow: none; }
