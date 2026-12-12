@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>watchpair · схема экранов</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <a class="brand" href="./"><b>watchpair</b> · design</a>
+  <span class="meta">v1 · 12.12.2026 · основано на PLAN.md, ARCHITECTURE.md и issues #1–#33</span>
+</header>
+
+<h1>Схема экранов</h1>
+<p class="lead">Десктоп-приложение (Electron) для совместного просмотра: два человека входят в сессию по коду, один транслирует экран или окно вместе с системным звуком, другой смотрит. P2P через WebRTC, своего сервера нет. Ниже: карта переходов, затем каждый экран с макетом, состояниями и ссылкой на issue.</p>
+
+<div class="legend">
+  <span><i class="dot done"></i>готово</span>
+  <span><i class="dot wip"></i>в работе</span>
+  <span><i class="dot plan"></i>запланировано (MVP)</span>
+  <span><i class="dot post"></i>после MVP</span>
+  <span>пунктирная рамка: оверлей или пост-MVP · пунктирная стрелка: возврат</span>
+</div>
+
+<h2>Карта переходов</h2>
+<div class="panel flow">
+<svg viewBox="0 0 1050 640" role="img" aria-label="Карта переходов между экранами watchpair">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5a6374"/>
+    </marker>
+  </defs>
+
+  <!-- edges -->
+  <g>
+    <path class="edge" d="M170 250 H233" marker-end="url(#arr)"/>
+    <path class="edge" d="M310 220 V102" marker-end="url(#arr)"/>
+    <text class="lbl" x="318" y="165">Settings</text>
+    <path class="edge" d="M310 280 V398" marker-end="url(#arr)"/>
+    <text class="lbl" x="318" y="345">без релеев</text>
+    <path class="edge" d="M385 250 H448" marker-end="url(#arr)"/>
+    <text class="lbl" x="417" y="240" text-anchor="middle">вход</text>
+    <path class="edge warn" d="M525 220 V102" marker-end="url(#arr)"/>
+    <text class="lbl" x="533" y="165">3-й участник</text>
+    <path class="edge back" d="M450 85 H410 V232 H387" marker-end="url(#arr)"/>
+    <path class="edge" d="M385 430 H417 V268 H448" marker-end="url(#arr)"/>
+    <text class="lbl" x="392" y="420">blob ✓</text>
+    <path class="edge" d="M600 250 H663" marker-end="url(#arr)"/>
+    <text class="lbl" x="632" y="240" text-anchor="middle">Share</text>
+    <path class="edge" d="M815 250 H878" marker-end="url(#arr)"/>
+    <text class="lbl" x="847" y="240" text-anchor="middle">Select</text>
+    <path class="edge" d="M955 280 V398" marker-end="url(#arr)"/>
+    <text class="lbl" x="963" y="345">Go live</text>
+    <path class="edge back" d="M740 102 V218" marker-start="url(#arr)"/>
+    <text class="lbl" x="748" y="165">macOS: нет доступа</text>
+    <path class="edge" d="M580 280 L698 398" marker-end="url(#arr)"/>
+    <text class="lbl" x="664" y="326">пир транслирует</text>
+    <path class="edge" d="M760 400 V282" marker-end="url(#arr)"/>
+    <text class="lbl" x="766" y="350">Share myself</text>
+    <path class="edge back" d="M955 460 V510 H630 V266 H602" marker-end="url(#arr)"/>
+    <text class="lbl" x="800" y="503" text-anchor="middle">Stop</text>
+    <path class="edge warn" d="M525 282 V398" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text class="lbl" x="533" y="352">обрыв</text>
+    <path class="edge warn" d="M525 460 V558" marker-end="url(#arr)"/>
+    <text class="lbl" x="533" y="515">~30 с</text>
+    <path class="edge back" d="M450 590 H200 V268 H233" marker-end="url(#arr)"/>
+    <text class="lbl" x="330" y="582" text-anchor="middle">на старт</text>
+  </g>
+
+  <!-- nodes -->
+  <g class="node launch"><rect x="20" y="220" width="150" height="60" rx="10"/><text x="35" y="246">Запуск</text><text class="sub" x="35" y="264">окно watchpair</text></g>
+
+  <a href="#s11"><g class="node plan"><rect x="235" y="40" width="150" height="60" rx="10"/><text x="250" y="66">S11 Settings</text><text class="sub" x="250" y="84">Nostr / MQTT</text></g></a>
+  <a href="#s1"><g class="node plan"><rect x="235" y="220" width="150" height="60" rx="10"/><text x="250" y="246">S1 Start</text><text class="sub" x="250" y="264">создать / войти</text></g></a>
+  <a href="#s3"><g class="node plan"><rect x="235" y="400" width="150" height="60" rx="10"/><text x="250" y="426">S3 Manual</text><text class="sub" x="250" y="444">offer / answer</text></g></a>
+
+  <a href="#s10"><g class="node plan state"><rect x="450" y="40" width="150" height="60" rx="10"/><text x="465" y="66">Session full</text><text class="sub" x="465" y="84">S10 · отказ</text></g></a>
+  <a href="#s2"><g class="node plan"><rect x="450" y="220" width="150" height="60" rx="10"/><text x="465" y="246">S2 Session</text><text class="sub" x="465" y="264">лобби, код, пир</text></g></a>
+  <a href="#s10"><g class="node plan state"><rect x="450" y="400" width="150" height="60" rx="10"/><text x="465" y="426">Reconnecting…</text><text class="sub" x="465" y="444">S10 · до ~30 с</text></g></a>
+  <a href="#s10"><g class="node plan state"><rect x="450" y="560" width="150" height="60" rx="10"/><text x="465" y="586">Session ended</text><text class="sub" x="465" y="604">S10 · причина</text></g></a>
+
+  <a href="#s6"><g class="node done overlay"><rect x="665" y="40" width="150" height="60" rx="10"/><text x="680" y="66">S6 Permissions</text><text class="sub" x="680" y="84">баннер macOS</text></g></a>
+  <a href="#s4"><g class="node done"><rect x="665" y="220" width="150" height="60" rx="10"/><text x="680" y="246">S4 Source picker</text><text class="sub" x="680" y="264">экраны и окна</text></g></a>
+  <a href="#s8"><g class="node plan"><rect x="665" y="400" width="150" height="60" rx="10"/><text x="680" y="426">S8 Viewer</text><text class="sub" x="680" y="444">видео, громкость</text></g></a>
+
+  <a href="#s12"><g class="node post"><rect x="880" y="40" width="150" height="60" rx="10"/><text x="895" y="66">S12 Chat</text><text class="sub" x="895" y="84">внутри сессии</text></g></a>
+  <a href="#s5"><g class="node wip"><rect x="880" y="220" width="150" height="60" rx="10"/><text x="895" y="246">S5 Pre-share</text><text class="sub" x="895" y="264">превью, звук</text></g></a>
+  <a href="#s7"><g class="node plan"><rect x="880" y="400" width="150" height="60" rx="10"/><text x="895" y="426">S7 Streamer bar</text><text class="sub" x="895" y="444">Sharing · Stop</text></g></a>
+</svg>
+</div>
+
+<div class="cols" style="margin-top:16px">
+  <div class="panel">
+    <h3>Окна</h3>
+    <ul class="qa">
+      <li><b>Главное окно</b>: S1–S5, S10, S11. Внутри одного окна меняются виды, роутер не нужен.</li>
+      <li><b>Окно зрителя</b> (S8): отдельное, его можно развернуть на весь экран.</li>
+      <li><b>Плавающая панель стримера</b> (S7): маленькая, поверх всех окон. Главное окно в это время свёрнуто.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Всегда на экране</h3>
+    <ul class="qa">
+      <li><b>Индикатор статуса</b> (S9): в шапке главного окна, в S7 и в S8.</li>
+      <li><b>Код сессии</b>: в шапке, его можно скопировать.</li>
+      <li><b>Баннер прав</b> (S6): поверх любого вида, если на macOS не хватает доступа.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Роли</h3>
+    <ul class="qa">
+      <li>В сессии два равноправных участника. Транслирует <b>один за раз</b>.</li>
+      <li>Если начать трансляцию, когда транслирует другой, его трансляция сначала остановится (#23).</li>
+      <li>Третьего участника не пускают, у первых двух ничего не меняется (#13).</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Экраны</h2>
+<div class="screens">
+
+<!-- S1 -->
+<section class="screen panel" id="s1">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair</span><span class="r"><span class="btn sm ghost">⚙</span></span></div>
+    <div class="body center">
+      <div class="logo">watchpair</div>
+      <div class="muted">Watch together, peer to peer</div>
+      <span class="btn primary">Create session</span>
+      <div class="sep">or join</div>
+      <div class="row" style="width:300px"><span class="input">K7QM-9XHP-2RTD</span><span class="btn">Join</span></div>
+      <span class="link">Can't connect? Use manual mode →</span>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S1</span><h3>Start</h3><span class="tag plan">M2</span></div>
+    <p>Первый экран после запуска. Здесь создают сессию или входят по коду.</p>
+    <div class="k">Элементы</div>
+    <ul>
+      <li><b>Create session</b>: генерирует код и сразу открывает S2.</li>
+      <li>Поле кода: регистр не важен, дефисы можно не вводить, при вводе подставляется формат <code>XXXX-XXXX-XXXX</code>. Join активна, только когда код полный.</li>
+      <li>Если вставить из буфера строку с кодом, он сам попадёт в поле.</li>
+      <li>Ссылка на ручной режим (S3) и шестерёнка настроек (S11).</li>
+    </ul>
+    <div class="k">Состояния</div>
+    <ul><li>Неверный код: подсветка поля и подсказка, в коде нет 0/O, 1/I/L.</li></ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/12">#12</a></div>
+  </div>
+</section>
+
+<!-- S2 -->
+<section class="screen panel" id="s2">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair</span><span class="r"><span class="pill"><i class="dot warn"></i>Waiting for peer</span></span></div>
+    <div class="body">
+      <div class="muted" style="font-size:11px">Session code</div>
+      <div class="row" style="margin:4px 0 14px"><span class="code">K7QM-9XHP-2RTD</span><span class="btn sm">Copy</span></div>
+      <div class="row" style="gap:10px">
+        <div class="peer" style="flex:1"><span class="avatar">A</span><div>You<div class="muted" style="font-size:11px">this computer</div></div></div>
+        <div class="peer" style="flex:1"><span class="avatar empty"></span><div class="muted">Waiting for the other person…</div></div>
+      </div>
+      <div class="row" style="margin-top:16px; justify-content:space-between">
+        <span class="btn ghost">Leave</span>
+        <span class="btn primary">Share screen</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S2</span><h3>Session (лобби)</h3><span class="tag plan">M2</span></div>
+    <p>Главный экран сессии: «мы оба здесь, никто не транслирует». Сюда возвращаются после Stop.</p>
+    <div class="k">Элементы</div>
+    <ul>
+      <li>Крупный код с кнопкой Copy, чтобы отправить его второму человеку.</li>
+      <li>Два слота участников: вы и пир (пустой слот, пока он не подключился).</li>
+      <li><b>Share screen</b> открывает S4. Пока пира нет, можно заранее выбрать источник и проверить его.</li>
+      <li>Индикатор статуса (S9) в шапке, кнопка Leave.</li>
+    </ul>
+    <div class="k">Состояния</div>
+    <ul>
+      <li>Joining… (подключение к релеям) → Waiting for peer → Peer connected.</li>
+      <li>Пир вышел: слот снова пустой, сессия продолжается.</li>
+      <li>Пир начал трансляцию: открывается окно зрителя (S8).</li>
+    </ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/12">#12</a> · <a href="https://github.com/apximax/watchpair/issues/13">#13</a> · <a href="https://github.com/apximax/watchpair/issues/15">#15</a></div>
+  </div>
+</section>
+
+<!-- S3 -->
+<section class="screen panel" id="s3">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair · Manual connection</span></div>
+    <div class="body">
+      <div class="tabs"><span class="on">I start</span><span>I received a code</span></div>
+      <div class="muted" style="font-size:11px">1. Send this to the other person</div>
+      <div class="row" style="margin:4px 0 10px"><textarea readonly>wp1:eJyNkMtOwzAQRX9lNGuQ8iBpm…</textarea><span class="btn sm">Copy</span></div>
+      <div class="muted" style="font-size:11px">2. Paste their reply</div>
+      <textarea readonly style="margin-top:4px">Paste the answer here…</textarea>
+      <div class="row" style="margin-top:10px; justify-content:flex-end"><span class="btn primary">Connect</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S3</span><h3>Manual connection</h3><span class="tag plan">M4</span></div>
+    <p>Запасной вариант, когда Nostr-релеи недоступны. Участники обмениваются текстовыми блоками в любом мессенджере.</p>
+    <div class="k">Элементы</div>
+    <ul>
+      <li>Две вкладки, по роли: <b>I start</b> (создаю offer и жду answer) и <b>I received a code</b> (вставляю offer и отдаю answer).</li>
+      <li>Пока собираются ICE-кандидаты, показывается Preparing…</li>
+      <li>После соединения переход в S2 так же, как в обычном режиме.</li>
+    </ul>
+    <div class="k">Состояния</div>
+    <ul><li>Блок повреждён или от другой версии: понятная ошибка.</li></ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/21">#21</a></div>
+  </div>
+</section>
+
+<!-- S4 -->
+<section class="screen panel" id="s4">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair · Choose what to share</span></div>
+    <div class="body">
+      <div class="tabs"><span class="on">Screens</span><span>Windows</span><span style="margin-left:auto" class="btn sm ghost">↻</span></div>
+      <div class="grid">
+        <div class="thumb sel"><div class="img"></div><div class="cap">Built-in Retina</div></div>
+        <div class="thumb"><div class="img"></div><div class="cap">LG UltraFine</div></div>
+        <div class="thumb"><div class="img"></div><div class="cap">VLC — movie.mkv</div></div>
+        <div class="thumb"><div class="img"></div><div class="cap">Chrome — YouTube</div></div>
+        <div class="thumb"><div class="img"></div><div class="cap">IINA</div></div>
+        <div class="thumb"><div class="img"></div><div class="cap">Finder</div></div>
+      </div>
+      <div class="row" style="margin-top:12px; justify-content:space-between"><span class="btn ghost">Back</span><span class="btn primary">Next</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S4</span><h3>Source picker</h3><span class="tag done">готово · M1</span></div>
+    <p>Список экранов и окон с превью (<code>desktopCapturer</code>). Компонент <code>SourcePicker</code> уже есть, его нужно встроить в поток.</p>
+    <div class="k">Элементы</div>
+    <ul>
+      <li>Вкладки Screens и Windows, сетка превью с иконками приложений, кнопка обновления.</li>
+      <li>Next ведёт на S5. Из окна зрителя через Share myself попадают сюда же.</li>
+    </ul>
+    <div class="k">Состояния</div>
+    <ul><li>Пустой список на macOS: подсказка «показываются только окна текущего рабочего стола (Space)».</li><li>Нет доступа: сверху баннер S6.</li></ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/6">#6</a></div>
+  </div>
+</section>
+
+<!-- S5 -->
+<section class="screen panel" id="s5">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair · Check before sharing</span></div>
+    <div class="body">
+      <div class="video" style="height:118px">preview · muted</div>
+      <div class="row" style="margin-top:10px"><span class="muted" style="white-space:nowrap">System audio</span><div class="meter"><b></b></div></div>
+      <div class="row" style="margin-top:6px; font-size:11px" ><span class="muted">2560×1440 · 60 fps · stereo 48 kHz</span></div>
+      <div class="note warn" style="margin-top:10px">No system audio detected yet. Play something, or check Privacy &amp; Security → Screen &amp; System Audio Recording.</div>
+      <div class="row" style="margin-top:10px; justify-content:space-between"><span class="btn ghost">Change source</span><span class="btn primary">Start sharing</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S5</span><h3>Pre-share check</h3><span class="tag wip">в работе · M1</span></div>
+    <p>Последняя проверка: видно ли картинку и идёт ли звук. Сейчас это <code>CapturePanel</code>, сюда добавится превью и индикатор уровня звука.</p>
+    <div class="k">Элементы</div>
+    <ul>
+      <li>Превью без звука, индикатор уровня системного звука, параметры трека.</li>
+      <li><b>Start sharing</b> активна, только когда пир подключён. Если пира ещё нет, кнопка называется «Wait for peer».</li>
+    </ul>
+    <div class="k">Состояния</div>
+    <ul>
+      <li>Нет звука 5 с: мягкое жёлтое предупреждение.</li>
+      <li>Аудиотрек <code>ended</code> или его нет: красная ошибка, пир получит видео без звука. Трансляцию всё равно можно начать.</li>
+      <li>Ошибка захвата: текст ошибки и Retry.</li>
+    </ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/7">#7</a> · <a href="https://github.com/apximax/watchpair/issues/9">#9</a> · <a href="https://github.com/apximax/watchpair/issues/10">#10</a></div>
+  </div>
+</section>
+
+<!-- S6 -->
+<section class="screen panel" id="s6">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair</span></div>
+    <div class="body">
+      <div class="note err" style="padding:12px">
+        <b style="color:#ffd0d0">Screen Recording is off for watchpair</b>
+        <div style="margin-top:4px">watchpair needs it to show your screens and windows. Turn it on in System Settings, then restart the app.</div>
+        <div class="row" style="margin-top:10px"><span class="btn sm">Open System Settings</span><span class="btn sm">Restart watchpair</span></div>
+      </div>
+      <div class="grid" style="margin-top:12px; opacity:.35">
+        <div class="thumb"><div class="img"></div></div><div class="thumb"><div class="img"></div></div><div class="thumb"><div class="img"></div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S6</span><h3>macOS permissions</h3><span class="tag done">готово · M1</span></div>
+    <p>Баннер поверх текущего вида, а не отдельный экран. Появляется, когда у macOS нет разрешения Screen Recording.</p>
+    <ul>
+      <li>Open System Settings, затем Restart watchpair: macOS сообщает <code>denied</code> до перезапуска.</li>
+      <li>Статус перечитывается, когда окно снова получает фокус.</li>
+      <li>Отдельного API для разрешения на системный звук нет, поэтому его отсутствие видно на S5.</li>
+    </ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/8">#8</a></div>
+  </div>
+</section>
+
+<!-- S7 -->
+<section class="screen panel" id="s7">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">Desktop of the streamer</span></div>
+    <div class="body" style="background:linear-gradient(160deg,#141a24,#0b0d11); min-height:230px">
+      <div style="position:absolute; left:50%; top:14px; transform:translateX(-50%)">
+        <div class="floatbar">
+          <span class="rec"></span><span>Sharing <b style="color:#fff">LG UltraFine</b></span>
+          <span class="pill"><i class="dot ok"></i>1440p60 · 18 Mbps</span>
+          <span class="btn sm ghost">⤢</span>
+          <span class="btn sm danger">Stop</span>
+        </div>
+      </div>
+      <div class="muted" style="position:absolute; bottom:14px; left:18px; font-size:11px">Main window is minimized while sharing</div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S7</span><h3>Streamer bar</h3><span class="tag plan">M2</span></div>
+    <p>Небольшая панель поверх всех окон у того, кто транслирует. Главное окно сворачивается, чтобы не попадать в кадр.</p>
+    <ul>
+      <li>Что транслируется, индикатор статуса (S9) с кратким качеством, кнопка Stop.</li>
+      <li>Stop останавливает трансляцию у обоих участников, затем возврат в S2.</li>
+      <li>⤢ разворачивает главное окно, трансляция при этом продолжается.</li>
+      <li>Панель можно перетаскивать, её позиция запоминается.</li>
+    </ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/14">#14</a></div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section class="screen panel" id="s8">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair · Viewer</span></div>
+    <div class="body" style="padding:0">
+      <div class="video" style="height:232px; border-radius:0">peer's screen</div>
+      <div style="position:absolute; left:10px; right:10px; bottom:10px" class="row">
+        <span class="pill"><i class="dot ok"></i>Connected</span>
+        <span class="muted" style="font-size:11px">🔊</span><div class="meter" style="max-width:90px"><b style="width:70%; background:#cfd3dc"></b></div>
+        <span style="margin-left:auto" class="btn sm">Share myself</span>
+        <span class="btn sm">⛶</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S8</span><h3>Viewer</h3><span class="tag plan">M2 · M4</span></div>
+    <p>Окно с видео пира. Открывается само, когда пир начинает трансляцию, и закрывается, когда он её останавливает.</p>
+    <div class="k">Элементы</div>
+    <ul>
+      <li>Видео без лишних полей. Нижняя панель появляется при движении мыши.</li>
+      <li>Fullscreen по кнопке ⛶, двойному клику или F11. Esc выходит из полноэкранного режима.</li>
+      <li>Громкость, громкость запоминается.</li>
+      <li><b>Share myself</b>: смена ролей, сначала останавливает трансляцию пира (M4).</li>
+    </ul>
+    <div class="k">Состояния</div>
+    <ul><li>Видео ещё не пришло: спиннер «Starting stream…».</li><li>Обрыв: картинка затемняется, поверх «Reconnecting…».</li></ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/14">#14</a> · <a href="https://github.com/apximax/watchpair/issues/23">#23</a></div>
+  </div>
+</section>
+
+<!-- S9 -->
+<section class="screen panel" id="s9">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair</span><span class="r"><span class="pill"><i class="dot ok"></i>Connected · 24 ms</span></span></div>
+    <div class="body">
+      <div style="position:absolute; right:12px; top:8px; width:250px" class="popover">
+        <dl>
+          <dt>Resolution</dt><dd>2560×1440</dd>
+          <dt>Frame rate</dt><dd>60 fps</dd>
+          <dt>Bitrate</dt><dd>18.4 Mbps</dd>
+          <dt>Codec</dt><dd>H264 (hw)</dd>
+          <dt>RTT</dt><dd>24 ms</dd>
+          <dt>Packet loss</dt><dd>0.1 %</dd>
+          <dt>Limited by</dt><dd>none</dd>
+          <dt>Signaling</dt><dd>nostr</dd>
+        </dl>
+      </div>
+      <div class="row" style="flex-direction:column; align-items:flex-start; gap:8px; margin-top:4px">
+        <span class="pill"><i class="dot warn"></i>Connecting…</span>
+        <span class="pill"><i class="dot ok"></i>Connected</span>
+        <span class="pill"><i class="dot warn"></i>Reconnecting… 12 s</span>
+        <span class="pill"><i class="dot bad"></i>Disconnected</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S9</span><h3>Status indicator и статистика</h3><span class="tag plan">M2 · M3</span></div>
+    <p>Небольшой компонент, а не экран. Он есть в шапке S2, в S7 и в S8 и показывает состояние сессии: connecting, connected, reconnecting, closed.</p>
+    <ul>
+      <li>По клику или наведению открывается поповер с данными <code>getStats</code>, обновляется раз в секунду.</li>
+      <li>Если <code>qualityLimitationReason</code> не <code>none</code>, точка жёлтая и есть подсказка (bandwidth или cpu).</li>
+    </ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/15">#15</a> · <a href="https://github.com/apximax/watchpair/issues/20">#20</a></div>
+  </div>
+</section>
+
+<!-- S10 -->
+<section class="screen panel" id="s10">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair</span></div>
+    <div class="body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px">
+      <div class="center" style="min-height:190px; border:1px solid var(--line); border-radius:8px; padding:10px">
+        <div class="spinner"></div><b>Reconnecting…</b><span class="muted" style="font-size:11px">Trying for 18 more s</span><span class="btn sm ghost">Leave</span>
+      </div>
+      <div class="center" style="min-height:190px; border:1px solid var(--line); border-radius:8px; padding:10px">
+        <b>Session ended</b><span class="muted" style="font-size:11px">Connection lost for more than 30 s</span><span class="btn sm primary">Rejoin</span><span class="btn sm ghost">Home</span>
+      </div>
+      <div class="center" style="min-height:190px; border:1px solid var(--line); border-radius:8px; padding:10px">
+        <b>Session is full</b><span class="muted" style="font-size:11px">Two people are already in this session</span><span class="btn sm">Back</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S10</span><h3>Состояния соединения</h3><span class="tag plan">M2 · M4</span></div>
+    <p>Служебные экраны, которые показывает машина состояний сессии.</p>
+    <ul>
+      <li><b>Reconnecting…</b> поверх S2, S7 или S8. Повтор в той же комнате около 30 с, обратный отсчёт.</li>
+      <li><b>Session ended</b> с причиной: пир вышел, обрыв дольше 30 с или ошибка сигналинга. Rejoin с тем же кодом.</li>
+      <li><b>Session is full</b> для третьего участника. У первых двух ничего не меняется.</li>
+    </ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/13">#13</a> · <a href="https://github.com/apximax/watchpair/issues/24">#24</a></div>
+  </div>
+</section>
+
+<!-- S11 -->
+<section class="screen panel" id="s11">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair · Settings</span></div>
+    <div class="body">
+      <div class="field"><span>Signaling</span><span class="seg"><span class="on">Nostr</span><span>MQTT</span></span></div>
+      <div class="field"><span>Quality preset</span><span class="seg"><span class="on">1440p60</span><span>1080p60</span><span>Auto</span></span></div>
+      <div class="field"><span>Max bitrate</span><span class="muted">25 Mbps</span></div>
+      <div class="field" style="border:0"><span class="muted" style="font-size:11px">Both people must use the same signaling.</span><span class="muted" style="font-size:11px">v0.1.0</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S11</span><h3>Settings</h3><span class="tag plan">M4</span></div>
+    <p>Минимальные настройки. В MVP обязателен только выбор сигналинга.</p>
+    <ul>
+      <li>Signaling: Nostr по умолчанию, MQTT как запасной. У обоих участников должен быть выбран один и тот же.</li>
+      <li>Пресет качества и битрейт — предложение, в плане их нет (M3 задаёт значения по умолчанию).</li>
+      <li>Версия приложения внизу.</li>
+    </ul>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/22">#22</a></div>
+  </div>
+</section>
+
+<!-- S12 -->
+<section class="screen panel" id="s12">
+  <div class="wf">
+    <div class="tb"><i></i><i></i><i></i><span class="t">watchpair · Viewer</span></div>
+    <div class="body" style="display:grid; grid-template-columns:1.6fr 1fr; gap:10px; padding:10px">
+      <div class="video" style="min-height:210px">peer's screen</div>
+      <div style="display:flex; flex-direction:column; justify-content:space-between">
+        <div class="chat">
+          <div class="msg">pause at 1:02?</div>
+          <div class="msg me">ok 👍</div>
+          <div class="msg">back</div>
+        </div>
+        <span class="input" style="flex:0">Message…</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="head"><span class="sid">S12</span><h3>Text chat</h3><span class="tag post">после MVP</span></div>
+    <p>Боковая панель в S8 и S2, сообщения передаются по WebRTC data channel. Голос в MVP остаётся в Discord или Telegram.</p>
+    <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/30">#30</a></div>
+  </div>
+</section>
+
+</div>
+
+<h2>Открытые вопросы</h2>
+<div class="panel">
+  <ul class="qa">
+    <li><b>Окно зрителя:</b> отдельное окно или тот же главный экран в полноэкранном режиме? Предлагаю отдельное: его проще развернуть на второй монитор.</li>
+    <li><b>Главное окно во время трансляции</b> сворачивать автоматически? Если транслируется весь экран, оно попадёт в кадр.</li>
+    <li><b>Имена участников:</b> в лобби пока «You» и «Peer». Нужен ли ник (локальная настройка)?</li>
+    <li><b>Запуск с кодом из ссылки</b> (<code>watchpair://join/K7QM-…</code>) — удобно, но в плане этого нет.</li>
+    <li><b>Пресеты качества</b> в настройках: оставить только автоматику M3 или дать выбор?</li>
+  </ul>
+</div>
+
+<footer>Страница не связана с кодом приложения. Источник: приватный репозиторий watchpair (PLAN.md, ARCHITECTURE.md, issues). Ссылки на issues открываются только у тех, у кого есть доступ к репозиторию.</footer>
+</div>
+</body>
+</html>
