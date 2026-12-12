@@ -75,7 +75,7 @@
   <a href="#s1"><g class="node done"><rect x="235" y="220" width="150" height="60" rx="10"/><text x="250" y="246">S1 Start</text><text class="sub" x="250" y="264">создать / войти</text></g></a>
   <a href="#s3"><g class="node plan"><rect x="235" y="400" width="150" height="60" rx="10"/><text x="250" y="426">S3 Manual</text><text class="sub" x="250" y="444">offer / answer</text></g></a>
 
-  <a href="#s10"><g class="node plan state"><rect x="450" y="40" width="150" height="60" rx="10"/><text x="465" y="66">Session full</text><text class="sub" x="465" y="84">S10 · отказ</text></g></a>
+  <a href="#s10"><g class="node done state"><rect x="450" y="40" width="150" height="60" rx="10"/><text x="465" y="66">Session full</text><text class="sub" x="465" y="84">S10 · отказ</text></g></a>
   <a href="#s2"><g class="node done"><rect x="450" y="220" width="150" height="60" rx="10"/><text x="465" y="246">S2 Session</text><text class="sub" x="465" y="264">лобби, код, пир</text></g></a>
   <a href="#s10"><g class="node plan state"><rect x="450" y="400" width="150" height="60" rx="10"/><text x="465" y="426">Reconnecting…</text><text class="sub" x="465" y="444">S10 · до ~30 с</text></g></a>
   <a href="#s10"><g class="node plan state"><rect x="450" y="560" width="150" height="60" rx="10"/><text x="465" y="586">Session ended</text><text class="sub" x="465" y="604">S10 · причина</text></g></a>
@@ -439,7 +439,7 @@
     <ul>
       <li><b>Reconnecting…</b> поверх S2, S7 или S8: повтор в той же комнате около 30 с, обратный отсчёт. Захват у стримера продолжается, пауза сохраняется.</li>
       <li><b>Session ended</b> с причиной: обрыв дольше 30 с или ошибка сигналинга. Rejoin с тем же кодом. В ручном режиме — «Start a new manual connection».</li>
-      <li><b>Session is full</b> для третьего участника. У первых двух ничего не меняется.</li>
+      <li><b>Session is full</b> для третьего участника: отдельный экран с кодом и «Back to start», красный статус в шапке (готово, #13). У первых двух ничего не меняется.</li>
       <li><b>Leave the session and quit?</b> по × во время сессии. Вне сессии окно закрывается без вопросов.</li>
       <li>Короткие сообщения в S2: «Peer left», «Peer started sharing first».</li>
       <li><b>Системные уведомления</b>, когда окно не в фокусе, без звука: пир вошёл или вышел, Reconnecting, связь восстановлена, сессия завершена, пир начал или остановил трансляцию.</li>
