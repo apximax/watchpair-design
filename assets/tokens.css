@@ -131,4 +131,13 @@
   --light: #ffffff26;
   --ok: #6ef0b0;
   --bad: #ff8a9a;
+  /* Decorations (garland, baubles, snow caps, drifts) */
+  --garland-wire: #ffffff45;
+  --bulb-red: #ff4d5e;
+  --bulb-gold: #ffc94d;
+  --bulb-green: #4de0a0;
+  --bulb-blue: #6ab8ff;
+  --shine: #ffffffb0;
+  --snow-cap: #eef5ffeb;
+  --drift: #dfeaff33;
 }

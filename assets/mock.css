@@ -92,8 +92,8 @@
 [data-theme="night-aurora"] .m-theme .t-na, [data-theme="cinema-glass"] .m-theme .t-cg, [data-theme="new-year"] .m-theme .t-ny { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text); }
 
 /* New Year Night: quiet snowfall behind the content (not on S7/S8, not with reduced motion) */
-.m:has(> .m-snow) { position: relative; }
-.m:has(> .m-snow) > :not(.m-snow) { position: relative; z-index: 1; }
+.m:has(> .m-snow), .m:has(> .m-garland) { position: relative; }
+.m:has(> .m-snow) > :not(.m-snow, .m-garland, .m-baubles, .m-drift) { position: relative; z-index: 1; }
 .m-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: none; border-radius: inherit; z-index: 0; }
 [data-theme="new-year"] .m-snow { display: block; }
 .m-snow::before, .m-snow::after {
@@ -110,7 +110,68 @@
 .m-snow::after { background-size: 300px 300px; opacity: .55; filter: blur(.6px); animation: m-snow-b 28s linear infinite; }
 @keyframes m-snow-a { to { transform: translate3d(40px, 200px, 0); } }
 @keyframes m-snow-b { to { transform: translate3d(30px, 300px, 0); } }
-@media (prefers-reduced-motion: reduce) { .m-snow { display: none !important; } }
+
+/* New Year Night decorations: garland under the title bar, hanging baubles, snow caps, drifts, star */
+.m-garland, .m-baubles, .m-drift { display: none; position: absolute; pointer-events: none; }
+[data-theme="new-year"] .m-garland, [data-theme="new-year"] .m-baubles, [data-theme="new-year"] .m-drift { display: block; }
+.m-garland { left: 0; right: 0; top: 46px; height: 24px; z-index: 3; }
+.m-garland::before, .m-garland::after { content: ""; position: absolute; inset: 0; }
+.m-garland::before {
+  background:
+    radial-gradient(circle at 16px 13px, var(--bulb-red) 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 40px 19px, var(--bulb-gold) 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 64px 13px, var(--bulb-green) 0 3.5px, transparent 4.5px),
+    radial-gradient(42px 18px at 40px 0, transparent calc(100% - 1.5px), var(--garland-wire) calc(100% - 1.5px) 100%, transparent 100%);
+  background-size: 80px 24px;
+}
+.m-garland::after {
+  background:
+    radial-gradient(circle at 16px 13px, color-mix(in srgb, var(--bulb-red) 55%, transparent) 0, transparent 11px),
+    radial-gradient(circle at 40px 19px, color-mix(in srgb, var(--bulb-gold) 55%, transparent) 0, transparent 11px),
+    radial-gradient(circle at 64px 13px, color-mix(in srgb, var(--bulb-blue) 55%, transparent) 0, transparent 11px);
+  background-size: 80px 24px;
+  animation: m-twinkle 1.8s ease-in-out infinite alternate;
+}
+.m-garland.still::after { animation: none; opacity: .7; }
+@keyframes m-twinkle { from { opacity: .25; } to { opacity: 1; } }
+
+.m-baubles { top: 66px; right: 34px; width: 120px; height: 120px; z-index: 0; transform-origin: 50% 0; animation: m-sway 5s ease-in-out infinite alternate; }
+.m-baubles {
+  background:
+    radial-gradient(circle at 18px 54px, var(--shine) 0 2px, transparent 4px),
+    radial-gradient(circle at 22px 58px, var(--bulb-red) 0 12px, transparent 13px),
+    linear-gradient(var(--garland-wire), var(--garland-wire)) 22px 0 / 1px 46px no-repeat,
+    radial-gradient(circle at 60px 86px, var(--shine) 0 2px, transparent 4px),
+    radial-gradient(circle at 64px 90px, var(--bulb-gold) 0 14px, transparent 15px),
+    linear-gradient(var(--garland-wire), var(--garland-wire)) 64px 0 / 1px 76px no-repeat,
+    radial-gradient(circle at 98px 40px, var(--shine) 0 2px, transparent 4px),
+    radial-gradient(circle at 102px 44px, var(--bulb-green) 0 10px, transparent 11px),
+    linear-gradient(var(--garland-wire), var(--garland-wire)) 102px 0 / 1px 34px no-repeat;
+}
+@keyframes m-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+
+.m-drift { left: 0; right: 0; bottom: 0; height: 80px; z-index: 0;
+  background:
+    radial-gradient(ellipse 34% 70px at 12% 112%, var(--drift) 70%, transparent 72%),
+    radial-gradient(ellipse 40% 60px at 55% 118%, var(--drift) 70%, transparent 72%),
+    radial-gradient(ellipse 30% 75px at 95% 110%, var(--drift) 70%, transparent 72%);
+}
+
+/* Snow caps on cards and tiles */
+[data-theme="new-year"] .m-src, [data-theme="new-year"] .lb-card { position: relative; }
+[data-theme="new-year"] .m-src::before, [data-theme="new-year"] .lb-card::before {
+  content: ""; position: absolute; top: -5px; left: 12px; right: 12px; height: 9px; pointer-events: none;
+  background:
+    radial-gradient(9px 6px at 50% 100%, var(--snow-cap) 96%, transparent 100%) 0 0 / 15px 7px repeat-x,
+    linear-gradient(var(--snow-cap), var(--snow-cap)) 0 100% / 100% 3px no-repeat;
+  border-radius: 6px 6px 2px 2px;
+  filter: drop-shadow(0 1px 2px #0005);
+}
+
+/* A gold star next to the brand */
+[data-theme="new-year"] .m-brand::after { content: "✦"; margin-left: 5px; color: var(--bulb-gold); font-size: 11px; text-shadow: 0 0 8px var(--bulb-gold); }
+
+@media (prefers-reduced-motion: reduce) { .m-snow { display: none !important; } .m-garland::after, .m-baubles { animation: none !important; } }
 
 /* Language switch in the title bar (EN / UA), next to the theme switch */
 .m-lang { display: inline-flex; align-items: center; gap: 2px; height: 26px; padding: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font: 600 11px var(--font); letter-spacing: .04em; }
