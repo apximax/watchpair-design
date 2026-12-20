@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>watchpair · темы</title>
-<link rel="stylesheet" href="assets/style.css?v=68b">
-<link rel="stylesheet" href="assets/mock.css?v=68b">
-<link rel="stylesheet" href="assets/tokens.css?v=68b">
+<link rel="stylesheet" href="assets/style.css?v=68c">
+<link rel="stylesheet" href="assets/mock.css?v=68c">
+<link rel="stylesheet" href="assets/tokens.css?v=68c">
 <style>
   .switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); margin-top: 24px; }
   .switch button { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; }
@@ -31,7 +31,7 @@
 
 <header class="top">
   <a class="brand" href="./"><b>watchpair</b> · design</a>
-  <span class="meta">решение 12.12.2026 · реализовано в приложении (#52) · из <a href="hybrids.html">Cinema × Aurora</a></span>
+  <span class="meta">решение 12.12.2026 · реализовано в приложении (#52, New Year Night — #68) · из <a href="hybrids.html">Cinema × Aurora</a></span>
 </header>
 
 <h1>Темы приложения</h1>
@@ -52,7 +52,7 @@
     <ul class="qa">
       <li><b>В шапке окна</b>: переключатель из трёх точек (холодная, тёплая, праздничная) рядом с ⚙, активная тема обведена. Клик по точке выбирает тему. Попробуй его на макете выше.</li>
       <li><b>В настройках</b> (S11) → Theme: Night Aurora / Cinema Glass / New Year Night. Это то же значение, что и в шапке.</li>
-      <li><b>Украшения New Year Night</b>, всё на CSS, без картинок:<ul><li>гирлянда с мерцающими огоньками под шапкой;</li><li>ёлочные шары на нитках, слегка качаются;</li><li>снежные шапки на карточках и плитках;</li><li>сугробы внизу окна;</li><li>шапка Санты на логотипе «watchpair»;</li><li>ёлочка со звездой и игрушками в левом нижнем углу лобби;</li><li>тихий снегопад за карточками.</li></ul></li><li>На S7 (своя трансляция) и S8 (просмотр) остаётся только гирлянда, и она не мерцает. Снега, шаров и сугробов там нет. При системном «уменьшить движение» ничего не двигается.</li>
+      <li><b>Украшения New Year Night</b>, всё на CSS, без картинок:<ul><li>гирлянда с мерцающими огоньками под шапкой;</li><li>ёлочные шары на нитках, слегка качаются;</li><li>снежные шапки на карточках и плитках;</li><li>сугробы внизу окна;</li><li>шапка Санты на логотипе «watchpair»;</li><li>ёлочка со звездой и игрушками в левом нижнем углу лобби;</li><li>тихий снегопад за карточками.</li></ul></li><li>На S7 (своя трансляция) остаётся только гирлянда, и она не мерцает. На S8 (просмотр) украшений нет совсем: в приложении гирлянда висела бы поверх фильма. При системном «уменьшить движение» ничего не двигается.</li>
       <li>Тема применяется сразу, без перезапуска, и запоминается локально, отдельно для каждого экземпляра (<code>--instance</code>).</li>
       <li>По умолчанию Night Aurora.</li>
     </ul>
@@ -83,7 +83,7 @@
 
 <div class="probe"><div data-theme="night-aurora"><div class="m" id="p1"></div></div><div data-theme="cinema-glass"><div class="m" id="p2"></div></div><div data-theme="new-year"><div class="m" id="p3"></div></div></div>
 
-<script src="assets/mock.js?v=68b"></script>
+<script src="assets/mock.js?v=68c"></script>
 <script>
   const stage = document.getElementById('stage');
   const buttons = document.querySelectorAll('.switch button');
