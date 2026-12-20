@@ -61,6 +61,8 @@
   --accent-bg: #f5a524;
   --accent-text: #1a1206;
   --accent-shadow: 0 8px 26px #f5a52460, inset 0 1px 0 #ffffff66;
+  --popover-shadow: 0 12px 32px #0009;
+  --popover-bg: #141833f2;
   --sel-glow: 0 0 28px #f5a52445;
   --meter-off: #ffffff14;
   --meter-on: #f5a524;
@@ -87,6 +89,8 @@
   --accent-bg: linear-gradient(135deg, #ffc061, #ff7a3d);
   --accent-text: #1c0f04;
   --accent-shadow: 0 8px 26px #ff8a3d55, inset 0 1px 0 #ffffff66;
+  --popover-shadow: 0 12px 32px #0009;
+  --popover-bg: #1d1717f2;
   --sel-glow: 0 0 28px #ff9a3d50;
   --meter-off: #ffffff12;
   --meter-on: #ffb04d;

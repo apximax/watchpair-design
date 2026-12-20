@@ -404,10 +404,10 @@
     </div>
   </div>
   <div>
-    <div class="head"><span class="sid">S9</span><h3>Status indicator и статистика</h3><span class="tag wip">статусы готовы · #15, статистика — #20</span></div>
+    <div class="head"><span class="sid">S9</span><h3>Status indicator и статистика</h3><span class="tag done">готово · #15, #20</span></div>
     <p>Небольшой компонент, а не экран. Он есть в шапке S2, S7 и S8 и показывает состояние сессии: connecting, connected, paused, reconnecting, closed.</p>
     <ul>
-      <li>По клику или наведению открывается поповер с данными <code>getStats</code>, обновляется раз в секунду.</li>
+      <li>По клику открывается поповер с данными <code>getStats</code>, обновляется раз в секунду (#20). Есть, пока идёт трансляция. В пилюле рядом со статусом — RTT. Заголовок поповера: «Sending» или «Receiving». Строки без данных скрыты: у зрителя нет «Limited by», а «hardware/software» есть, только если браузер его отдаёт. На зрителе поповер открывается вверх, из нижней панели.</li>
       <li>Если <code>qualityLimitationReason</code> не <code>none</code>, точка жёлтая и есть подсказка (bandwidth или cpu).</li>
     </ul>
     <div class="issues">Issues: <a href="https://github.com/apximax/watchpair/issues/15">#15</a> · <a href="https://github.com/apximax/watchpair/issues/20">#20</a></div>
