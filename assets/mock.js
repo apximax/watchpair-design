@@ -1,5 +1,6 @@
 // Fills every [data-mock] element with the shared screen mock.
 const MOCK_HTML = `
+  <div class="m-snow" aria-hidden="true"></div>
   <div class="m-title">
     <span class="m-lights"><i></i><i></i><i></i></span>
     <span class="m-brand">watchpair</span>
@@ -7,7 +8,7 @@ const MOCK_HTML = `
     <span class="m-sp"></span>
     <span class="m-pill"><span class="d"></span>Connected <small>· 24 ms</small></span>
     <span class="m-lang"><b>EN</b><i>UA</i></span>
-    <span class="m-theme" role="button" title="Switch theme"><i class="t-na"></i><i class="t-cg"></i></span>
+    <span class="m-theme" role="button" title="Theme"><i class="t-na" data-t="night-aurora" title="Night Aurora"></i><i class="t-cg" data-t="cinema-glass" title="Cinema Glass"></i><i class="t-ny" data-t="new-year" title="New Year Night"></i></span>
     <span class="m-iconbtn">⚙</span>
   </div>
   <div class="m-body">

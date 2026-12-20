@@ -1,8 +1,8 @@
 /*
  * watchpair UI themes: design tokens.
  * Mirror of the app's src/renderer/src/ui/theme/tokens.css (implemented in #52). Change both together.
- * Set data-theme on <html>: "night-aurora" (default) or "cinema-glass".
- * Both themes share shape, type and effects; they differ only in colour.
+ * Set data-theme on <html>: "night-aurora" (default), "cinema-glass" or "new-year" (seasonal).
+ * The themes share shape, type and effects; they differ only in colour.
  * In the app the backdrop is the window background; panels are translucent over it.
  * Do not use native window vibrancy/acrylic: the movie under the window would show through.
  */
@@ -40,6 +40,8 @@
   --overlay-text: #ffffff;
   --theme-cool: linear-gradient(135deg, #5b3cff, #00b3ff);
   --theme-warm: linear-gradient(135deg, #ffc061, #ff7a3d);
+  --theme-festive: linear-gradient(135deg, #1f9a6a, #e0203a);
+  --snow: #ffffffd0;
 }
 
 /* Night Aurora: cool glass, one warm accent */
@@ -98,4 +100,35 @@
   --light: #ffffff24;
   --ok: #6ee7a8;
   --bad: #ff7a7a;
+}
+
+/* New Year Night (seasonal): winter night, fir-green and garland glow, red-and-gold accent */
+[data-theme="new-year"],
+[data-theme="new-year"] .m {
+  --backdrop:
+    radial-gradient(circle at 14% 22%, #1f8a62 0, transparent 40%),
+    radial-gradient(circle at 86% 20%, #2f56d6 0, transparent 36%),
+    radial-gradient(circle at 70% 108%, #d62a42 0, transparent 40%),
+    radial-gradient(circle at 22% 104%, #ffb547 0, transparent 30%),
+    #060c1a;
+  --bg: #0a1424b8;
+  --titlebar: #ffffff07;
+  --surface: #ffffff0c;
+  --surface-2: #ffffff1e;
+  --border: #ffffff1c;
+  --text: #f4f8ff;
+  --muted: #a2b2c9;
+  --accent: #ff5c6c;
+  --accent-bg: linear-gradient(135deg, #ff5a64, #d81f3a);
+  --accent-text: #fff8f2;
+  --accent-shadow: 0 8px 26px #e0203a55, inset 0 1px 0 #ffffff55;
+  --popover-shadow: 0 12px 32px #0009;
+  --popover-bg: #0e1a2ef2;
+  --sel-glow: 0 0 28px #ffc94d45;
+  --meter-off: #ffffff14;
+  --meter-on: #ffc94d;
+  --meter-hi: #ff5c6c;
+  --light: #ffffff26;
+  --ok: #6ef0b0;
+  --bad: #ff8a9a;
 }

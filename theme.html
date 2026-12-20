@@ -35,11 +35,12 @@
 </header>
 
 <h1>Темы приложения</h1>
-<p class="lead">В приложении две темы, их можно переключать в шапке окна и в настройках. <b>Night Aurora</b> (по умолчанию): холодное стекло и один тёплый янтарный акцент. <b>Cinema Glass</b>: тёплое стекло и градиент от янтаря к коралловому. Форма, шрифты и эффекты у тем общие, отличаются только цвета.</p>
+<p class="lead">В приложении три темы, их можно переключать в шапке окна и в настройках. <b>Night Aurora</b> (по умолчанию): холодное стекло и один тёплый янтарный акцент. <b>Cinema Glass</b>: тёплое стекло и градиент от янтаря к коралловому. <b>New Year Night</b> (сезонная, #68): зимняя ночь, свечение ёлки и огоньков гирлянды, праздничный красный акцент с золотом и тихий снегопад. Форма, шрифты и эффекты у тем общие, отличаются только цвета.</p>
 
 <div class="switch" role="group" aria-label="Тема">
   <button type="button" data-set="night-aurora" aria-pressed="true">Night Aurora</button>
   <button type="button" data-set="cinema-glass" aria-pressed="false">Cinema Glass</button>
+  <button type="button" data-set="new-year" aria-pressed="false">New Year Night</button>
 </div>
 
 <div class="stage" id="stage" data-theme="night-aurora"><div class="stage-inner"><div class="m" data-mock></div></div></div>
@@ -49,8 +50,9 @@
   <div class="panel">
     <h3>Переключатель</h3>
     <ul class="qa">
-      <li><b>В шапке окна</b>: переключатель из двух точек (холодная и тёплая) рядом с ⚙, активная тема обведена. Один клик меняет тему. Попробуй его на макете выше.</li>
-      <li><b>В настройках</b> (S11) → Theme: Night Aurora / Cinema Glass. Это то же значение, что и в шапке.</li>
+      <li><b>В шапке окна</b>: переключатель из трёх точек (холодная, тёплая, праздничная) рядом с ⚙, активная тема обведена. Клик по точке выбирает тему. Попробуй его на макете выше.</li>
+      <li><b>В настройках</b> (S11) → Theme: Night Aurora / Cinema Glass / New Year Night. Это то же значение, что и в шапке.</li>
+      <li><b>Снег</b> в New Year Night: лёгкий CSS-снегопад за карточками, без картинок. Его нет на экране просмотра (S8), во время своей трансляции (S7) и при системном «уменьшить движение».</li>
       <li>Тема применяется сразу, без перезапуска, и запоминается локально, отдельно для каждого экземпляра (<code>--instance</code>).</li>
       <li>По умолчанию Night Aurora.</li>
     </ul>
@@ -60,7 +62,7 @@
     <ul class="qa">
       <li>Все цвета, радиусы и шрифты — CSS-переменные в <a href="assets/tokens.css"><code>tokens.css</code></a>.</li>
       <li>Тема — атрибут <code>data-theme</code> на <code>&lt;html&gt;</code>. Компоненты используют только переменные, без жёстко заданных цветов.</li>
-      <li>Третья тема — это ещё один блок переменных.</li>
+      <li>Новая тема — это ещё один блок переменных (так добавлена New Year Night).</li>
     </ul>
   </div>
   <div class="panel">
@@ -73,13 +75,13 @@
   </div>
 </div>
 
-<h2>Токены двух тем</h2>
-<div class="panel"><table class="tok" id="tok"><tr><th>Токен</th><th>Night Aurora</th><th>Cinema Glass</th></tr></table></div>
+<h2>Токены тем</h2>
+<div class="panel"><table class="tok" id="tok"><tr><th>Токен</th><th>Night Aurora</th><th>Cinema Glass</th><th>New Year Night</th></tr></table></div>
 
 <footer>watchpair · design. Экран — S4 из <a href="screens.html#s4">схемы экранов</a>. Источник токенов: <a href="assets/tokens.css">assets/tokens.css</a>.</footer>
 </div>
 
-<div class="probe"><div data-theme="night-aurora"><div class="m" id="p1"></div></div><div data-theme="cinema-glass"><div class="m" id="p2"></div></div></div>
+<div class="probe"><div data-theme="night-aurora"><div class="m" id="p1"></div></div><div data-theme="cinema-glass"><div class="m" id="p2"></div></div><div data-theme="new-year"><div class="m" id="p3"></div></div></div>
 
 <script src="assets/mock.js"></script>
 <script>
@@ -92,13 +94,14 @@
   }
   for (const b of buttons) b.addEventListener('click', () => setTheme(b.dataset.set));
   // The switch in the mock's title bar works too.
-  stage.querySelector('.m-theme').addEventListener('click', () => setTheme(stage.dataset.theme === 'night-aurora' ? 'cinema-glass' : 'night-aurora'));
-  if (location.hash === '#cinema-glass') setTheme('cinema-glass');
+  stage.querySelector('.m-theme').addEventListener('click', (e) => e.target.dataset.t && setTheme(e.target.dataset.t));
+  if (['#cinema-glass', '#new-year'].includes(location.hash)) setTheme(location.hash.slice(1));
 
   // Token table, read from the live CSS so it always matches tokens.css.
-  const names = ['--bg', '--surface', '--surface-2', '--border', '--text', '--muted', '--accent', '--accent-bg', '--accent-text', '--meter-on', '--meter-hi', '--ok', '--warn', '--bad', '--backdrop', '--radius', '--radius-sm', '--btn-radius', '--btn-h', '--glass-blur', '--font'];
+  const names = ['--bg', '--popover-bg', '--surface', '--surface-2', '--border', '--text', '--muted', '--accent', '--accent-bg', '--accent-text', '--meter-on', '--meter-hi', '--ok', '--warn', '--bad', '--backdrop', '--radius', '--radius-sm', '--btn-radius', '--btn-h', '--glass-blur', '--snow', '--font'];
   const a = getComputedStyle(document.getElementById('p1'));
   const c = getComputedStyle(document.getElementById('p2'));
+  const y = getComputedStyle(document.getElementById('p3'));
   const cell = (v) => {
     const isColor = /^(#|rgb|linear|radial)/.test(v);
     const esc = v.replace(/</g, '&lt;');
@@ -106,9 +109,9 @@
   };
   const tbl = document.getElementById('tok');
   for (const n of names) {
-    const va = a.getPropertyValue(n).trim(), vc = c.getPropertyValue(n).trim();
-    const same = va === vc;
-    tbl.insertAdjacentHTML('beforeend', `<tr><td><code>${n}</code></td><td>${cell(va)}</td><td>${same ? '<span class="meta">общий</span>' : cell(vc)}</td></tr>`);
+    const va = a.getPropertyValue(n).trim(), vc = c.getPropertyValue(n).trim(), vy = y.getPropertyValue(n).trim();
+    const shared = (v) => (v === va ? '<span class="meta">общий</span>' : cell(v));
+    tbl.insertAdjacentHTML('beforeend', `<tr><td><code>${n}</code></td><td>${cell(va)}</td><td>${shared(vc)}</td><td>${shared(vy)}</td></tr>`);
   }
 </script>
 </body>

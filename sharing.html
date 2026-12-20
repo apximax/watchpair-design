@@ -103,6 +103,7 @@
   <div class="switch" id="themes" role="group" aria-label="Тема">
     <button type="button" data-v="night-aurora" aria-pressed="true">Night Aurora</button>
     <button type="button" data-v="cinema-glass" aria-pressed="false">Cinema Glass</button>
+    <button type="button" data-v="new-year" aria-pressed="false">New Year Night</button>
   </div>
 </div>
 
@@ -128,7 +129,7 @@
       <span class="m-pill warn" data-show="waiting"><span class="d"></span>Waiting for peer</span>
       <span class="m-pill warn" data-show="reconnecting"><span class="d"></span>Reconnecting… <small>18 s</small></span>
       <span class="m-lang"><b>EN</b><i>UA</i></span>
-      <span class="m-theme" role="button" title="Switch theme"><i class="t-na"></i><i class="t-cg"></i></span>
+      <span class="m-theme" role="button" title="Theme"><i class="t-na" data-t="night-aurora" title="Night Aurora"></i><i class="t-cg" data-t="cinema-glass" title="Cinema Glass"></i><i class="t-ny" data-t="new-year" title="New Year Night"></i></span>
     </div>
     <div class="sh">
       <section class="sh-card">
@@ -202,7 +203,7 @@
       <span class="m-pill" data-show="controls idle starting"><span class="d"></span>Connected <small>· 24 ms</small></span>
       <span class="m-pill warn" data-show="reconnecting"><span class="d"></span>Reconnecting… <small>18 s</small></span>
       <span class="m-lang"><b>EN</b><i>UA</i></span>
-      <span class="m-theme" role="button" title="Switch theme"><i class="t-na"></i><i class="t-cg"></i></span>
+      <span class="m-theme" role="button" title="Theme"><i class="t-na" data-t="night-aurora" title="Night Aurora"></i><i class="t-cg" data-t="cinema-glass" title="Cinema Glass"></i><i class="t-ny" data-t="new-year" title="New Year Night"></i></span>
     </div>
     <div class="vw" id="vw">
       <div class="movie" data-show="controls idle fullscreen reconnecting"></div>
@@ -278,7 +279,7 @@
     });
   }
   for (const b of document.querySelectorAll('#themes button')) b.addEventListener('click', () => setTheme(b.dataset.v));
-  for (const t of document.querySelectorAll('.m-theme')) t.addEventListener('click', () => setTheme(document.querySelector('.theme-stage').dataset.theme === 'night-aurora' ? 'cinema-glass' : 'night-aurora'));
+  for (const t of document.querySelectorAll('.m-theme')) t.addEventListener('click', (e) => e.target.dataset.t && setTheme(e.target.dataset.t));
 
   // Deep link: sharing.html#s7=paused&s8=fullscreen&theme=cinema-glass
   const params = new URLSearchParams(location.hash.slice(1));
@@ -288,7 +289,7 @@
     setState(id, state);
     for (const b of document.querySelectorAll(`.switch[data-target="${id}"] button`)) b.setAttribute('aria-pressed', String(b.dataset.v === state));
   }
-  if (params.get('theme') === 'cinema-glass') setTheme('cinema-glass');
+  if (['cinema-glass', 'new-year'].includes(params.get('theme'))) setTheme(params.get('theme'));
 </script>
 </body>
 </html>

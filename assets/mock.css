@@ -86,10 +86,31 @@
 /* Theme switch in the title bar: two dots, the active theme is ringed */
 .m-theme { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
 .m-theme i { width: 12px; height: 12px; border-radius: 50%; display: block; opacity: .55; }
-.m-theme .t-na { background: linear-gradient(135deg, #5b3cff, #00b3ff); }
-.m-theme .t-cg { background: linear-gradient(135deg, #ffc061, #ff7a3d); }
-.m-theme .t-na, [data-theme="cinema-glass"] .m-theme .t-cg { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text); }
-[data-theme="cinema-glass"] .m-theme .t-na { opacity: .55; box-shadow: none; }
+.m-theme .t-na { background: var(--theme-cool); }
+.m-theme .t-cg { background: var(--theme-warm); }
+.m-theme .t-ny { background: var(--theme-festive); }
+[data-theme="night-aurora"] .m-theme .t-na, [data-theme="cinema-glass"] .m-theme .t-cg, [data-theme="new-year"] .m-theme .t-ny { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text); }
+
+/* New Year Night: quiet snowfall behind the content (not on S7/S8, not with reduced motion) */
+.m:has(> .m-snow) { position: relative; }
+.m:has(> .m-snow) > :not(.m-snow) { position: relative; z-index: 1; }
+.m-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: none; border-radius: inherit; z-index: 0; }
+[data-theme="new-year"] .m-snow { display: block; }
+.m-snow::before, .m-snow::after {
+  content: ""; position: absolute; top: -300px; right: 0; bottom: 0; left: -60px;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, var(--snow) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 130px 80px, var(--snow) 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 70px 150px, var(--snow) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 175px 175px, var(--snow) 50%, transparent 51%),
+    radial-gradient(1px 1px at 95px 10px, var(--snow) 50%, transparent 51%);
+  background-size: 200px 200px;
+  animation: m-snow-a 16s linear infinite;
+}
+.m-snow::after { background-size: 300px 300px; opacity: .55; filter: blur(.6px); animation: m-snow-b 28s linear infinite; }
+@keyframes m-snow-a { to { transform: translate3d(40px, 200px, 0); } }
+@keyframes m-snow-b { to { transform: translate3d(30px, 300px, 0); } }
+@media (prefers-reduced-motion: reduce) { .m-snow { display: none !important; } }
 
 /* Language switch in the title bar (EN / UA), next to the theme switch */
 .m-lang { display: inline-flex; align-items: center; gap: 2px; height: 26px; padding: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font: 600 11px var(--font); letter-spacing: .04em; }
